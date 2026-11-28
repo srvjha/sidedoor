@@ -8,6 +8,8 @@ description: Read and search community sites that WebSearch/WebFetch cannot reac
 `sidedoor` is a CLI that prints one JSON envelope per call. Run it with Bash:
 `sidedoor ...`. Installing the plugin puts `sidedoor` on PATH. If the command isn't found, run `node "${CLAUDE_PLUGIN_ROOT}/bin/sidedoor.js" ...`. If that path doesn't exist either (the skill was copied without the plugin), ask the user to install it: `/plugin install sidedoor --marketplace srvjha/sidedoor` or `npm i -g https://github.com/srvjha/sidedoor/tarball/main`.
 
+**Query tip:** wrap multi-word names in double quotes inside the query, for example `sidedoor hn search '"Claude Code"' --type comment --since 2d`. Without the quotes, HN, Reddit and Bluesky match the words separately and return loosely related results.
+
 ## When to use which command
 
 | Need | Command |

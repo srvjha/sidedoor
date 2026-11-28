@@ -1,6 +1,6 @@
 {
   "name": "sidedoor",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Read and search the community web that WebSearch/WebFetch can't reach: Reddit, X, Hacker News (stories and comments), YouTube (this-week search, transcripts), Bluesky, LinkedIn, GitHub, Stack Exchange, Lobsters, Discourse, Substack, Hugging Face, arXiv and Mastodon. Free, keyless, with a bundled zero-dependency CLI.",
   "author": {
     "name": "Saurav Jha",
@@ -9,5 +9,16 @@
   "homepage": "https://github.com/srvjha/sidedoor#readme",
   "repository": "https://github.com/srvjha/sidedoor",
   "license": "MIT",
-  "keywords": ["research", "reddit", "hacker-news", "twitter", "x", "youtube", "bluesky", "linkedin", "web-search", "community"]
+  "keywords": [
+    "research",
+    "reddit",
+    "hacker-news",
+    "twitter",
+    "x",
+    "youtube",
+    "bluesky",
+    "linkedin",
+    "web-search",
+    "community"
+  ]
 }
