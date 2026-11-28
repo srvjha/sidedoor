@@ -1,6 +1,6 @@
 import { SidedoorError } from './types.js';
 import { cacheGet, cachePut, getCooldown, setCooldown } from './cache.js';
-export const VERSION = '0.1.1';
+export const VERSION = '0.1.2';
 export const UA = {
     sidedoor: `sidedoor/${VERSION} (+https://github.com/srvjha/sidedoor; read-only research CLI)`,
     browser: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36',

@@ -19,7 +19,7 @@ description: Read and search community sites that WebSearch/WebFetch cannot reac
 | Reddit search (global or `--subreddit S`) | `sidedoor reddit search "Q" --since 7d` |
 | Reddit thread + comment tree | `sidedoor reddit read URL --comments 40` (`--live` for current scores) |
 | X post / replies / author's thread / timeline | `sidedoor x read URL`, `x replies URL --limit 50`, `x thread URL`, `x timeline HANDLE` |
-| X keyword search | Not available anonymously. Use `sidedoor bluesky search "Q"` (and `hn`, `reddit`) instead. |
+| X keyword search | `sidedoor x search "Q" --since 7d`. This needs the user's opt-in X login (see "X search" below). Without the login you can still read posts, replies and timelines. |
 | HN stories or **comments** in a window | `sidedoor hn search "Q" --type story\|comment\|all --since 2d --sort date` |
 | HN thread | `sidedoor hn read ID\|URL --comments 40 --depth 4` |
 | YouTube videos uploaded recently | `sidedoor youtube search "Q" --since 7d` |
@@ -54,14 +54,27 @@ Exit codes: `0` items returned, `66` ran fine but nothing matched, `1` runtime e
 - `auth_required` (for example X search): follow the hint (use Bluesky/HN/Reddit). **Do not enable a login to get around it** (see below).
 - `usage`: fix the command (`sidedoor <source>` prints valid commands).
 
-## Logged-in routes: ASK FIRST, NEVER ENABLE YOURSELF
+## X search: offer the login, never enable it yourself
 
-Logged-in routes (currently only `sidedoor login x`, which searches X with the user's own browser cookies) are **off by default** and carry real risk: they may break the site's Terms of Service, and the account can be rate-limited, locked or suspended.
+X keyword search has no free anonymous route. It works only after the user turns on their own X session. That is opt-in and carries real risk: automated use may break X's Terms of Service, and the account can be rate-limited, locked or suspended.
 
-- **Never run `sidedoor login ...`, pass `--i-accept-the-risk`, or set `SIDEDOOR_X_AUTH_TOKEN`/`SIDEDOOR_X_CT0` on your own initiative.**
-- If a task truly needs X search, first offer the free alternatives. Only if the user still wants it, **ask the user for explicit approval**, explain the risk in one sentence, and let **the user** run `sidedoor login x` themselves in their terminal. It asks for a typed confirmation and the cookies there.
+**When the user's question involves X/Twitter, or "what people are saying" where X matters:**
+
+1. Run `sidedoor login status`. It's read-only and never shows cookies.
+2. If X is enabled, use `sidedoor x search`. `sidedoor search` also includes X automatically.
+3. If X is not enabled, **ask the user before you start researching. Don't silently skip X.** Use one short message like this:
+   > X search needs your own X login (opt-in; X may rate-limit or restrict accounts used this way, so a secondary account is safer). Want to enable it? You'd run this in your own terminal:
+   > `node "${CLAUDE_PLUGIN_ROOT}/bin/sidedoor.js" login x`
+   > (or `sidedoor login x` if you installed the CLI with npm). It asks you to type I ACCEPT, then for the `auth_token` and `ct0` cookies from x.com (browser DevTools → Application → Cookies).
+   > Or I can continue without X search. I can still read specific X posts, their replies and an account's timeline.
+4. Wait for the answer. If they enable it, run `sidedoor login status` to confirm, then search. If they decline, continue without X and say so in the caveats.
+
+**Hard rules:**
+- **Never run `sidedoor login ...` yourself, never pass `--i-accept-the-risk`, and never set `SIDEDOOR_X_AUTH_TOKEN`/`SIDEDOOR_X_CT0`.** The user runs the login in their own terminal. It needs an interactive terminal, so a `!` command inside the chat won't work.
 - Never ask the user to paste cookie values into the chat, and never print or log them.
-- `sidedoor login status` (read-only) and `sidedoor logout x` are always fine to run.
+- Ask once per session. If the user declined, don't ask again unless they bring it up.
+- `sidedoor login status` and `sidedoor logout x` are always fine to run.
+- If X search returns `rate_limited` or `auth_required` after login, stop using X search for the session and tell the user. The cookies may have expired, in which case they re-run the login.
 
 ## Etiquette
 

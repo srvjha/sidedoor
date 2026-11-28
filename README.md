@@ -115,11 +115,16 @@ Every command prints one envelope:
 
 The only logged-in route is **X search** using your own browser session cookies. It is disabled unless you run:
 
+When a question needs X, the skill has Claude **ask you first** whether to enable it. Claude never logs in for you. Run the login in your own terminal:
+
 ```bash
 sidedoor login x          # prints the risks, asks you to type I ACCEPT, then reads auth_token and ct0 (hidden input)
+# plugin install (sidedoor isn't on your shell PATH): node ~/.claude/plugins/cache/sidedoor/sidedoor/<version>/bin/sidedoor.js login x
 sidedoor login status     # never shows cookie values
 sidedoor logout x
 ```
+
+Once you're logged in, `sidedoor search` includes X automatically.
 
 **Risks:**
 - Automated use of a logged-in account may violate X's Terms of Service.

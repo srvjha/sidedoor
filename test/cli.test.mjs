@@ -155,3 +155,23 @@ test('login is only offered for sources that need it', async () => {
   assert.equal(r.env.error.code, 'usage');
   assert.match(r.env.error.message, /Every other source works without an account/);
 });
+
+test('default search adds X only after the user opted in with sidedoor login x', async () => {
+  const { mkdtempSync, writeFileSync, rmSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const dir = mkdtempSync(join(tmpdir(), 'sidedoor-cfg-'));
+  const prev = process.env.SIDEDOOR_CONFIG_DIR;
+  process.env.SIDEDOOR_CONFIG_DIR = dir;
+  try {
+    assert.ok(!resolveSources(undefined).includes('x'), 'no login: X stays out');
+    writeFileSync(join(dir, 'config.json'), JSON.stringify({ version: 1, logins: { x: { enabled: true, auth_token: 't', ct0: 'c' } } }), { mode: 0o600 });
+    assert.ok(resolveSources(undefined).includes('x'), 'after opt-in: X joins default search');
+    process.env.SIDEDOOR_DISABLE_LOGINS = '1';
+    assert.ok(!resolveSources(undefined).includes('x'), 'kill switch wins');
+  } finally {
+    delete process.env.SIDEDOOR_DISABLE_LOGINS;
+    if (prev === undefined) delete process.env.SIDEDOOR_CONFIG_DIR; else process.env.SIDEDOOR_CONFIG_DIR = prev;
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

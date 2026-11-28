@@ -2,9 +2,11 @@ import { Ctx, type RouteOut } from './core/context.js';
 import { dedupe, sortItems } from './core/items.js';
 import { SidedoorError, toErrorInfo, type Item, type SourceStatus } from './core/types.js';
 import { DEFAULT_SEARCH, SEARCHABLE, findSource } from './sources/index.js';
+import { xLogin } from './core/config.js';
 
 export function resolveSources(spec: string | undefined): string[] {
-  if (!spec || spec === 'default') return DEFAULT_SEARCH;
+  // X joins the default fan-out only after the user opted in with `sidedoor login x`.
+  if (!spec || spec === 'default') return xLogin() && !DEFAULT_SEARCH.includes('x') ? [...DEFAULT_SEARCH, 'x'] : DEFAULT_SEARCH;
   if (spec === 'all') return SEARCHABLE;
   const names = spec.split(',').map((s) => s.trim()).filter(Boolean);
   const out: string[] = [];

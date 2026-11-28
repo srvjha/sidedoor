@@ -1,7 +1,7 @@
 import { type ErrorCode } from './types.js';
-export declare const VERSION = "0.1.1";
+export declare const VERSION = "0.1.2";
 export declare const UA: {
-    readonly sidedoor: "sidedoor/0.1.1 (+https://github.com/srvjha/sidedoor; read-only research CLI)";
+    readonly sidedoor: "sidedoor/0.1.2 (+https://github.com/srvjha/sidedoor; read-only research CLI)";
     readonly browser: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36";
     readonly android: "com.google.android.youtube/20.10.38 (Linux; U; Android 14) gzip";
     readonly ios: "com.google.ios.youtube/20.10.4 (iPhone16,2; U; CPU iOS 18_3_2 like Mac OS X;)";
