@@ -1,0 +1,56 @@
+{
+  "name": "@srvjha/sidedoor",
+  "version": "0.1.0",
+  "description": "Let AI agents read and search community sites that harness web search can't reach: Reddit, X, Hacker News, YouTube, Bluesky, LinkedIn and more. Free, keyless, zero runtime dependencies.",
+  "type": "module",
+  "bin": {
+    "sidedoor": "bin/sidedoor.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "bin",
+    "dist",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "test": "npm run build && node --test",
+    "smoke": "npm run build && node scripts/smoke.mjs",
+    "bench": "npm run build && node bench/run.mjs",
+    "prepublishOnly": "npm run clean && npm test"
+  },
+  "keywords": [
+    "ai-agents",
+    "claude-code",
+    "skill",
+    "reddit",
+    "hacker-news",
+    "twitter",
+    "x",
+    "youtube",
+    "bluesky",
+    "research",
+    "cli"
+  ],
+  "author": "Saurav Jha",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/srvjha/sidedoor.git"
+  },
+  "homepage": "https://github.com/srvjha/sidedoor#readme",
+  "bugs": {
+    "url": "https://github.com/srvjha/sidedoor/issues"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "typescript": "^5.6.3"
+  }
+}
