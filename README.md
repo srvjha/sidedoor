@@ -63,7 +63,7 @@ On top of the routes:
 Requires Node.js 20+. yt-dlp is optional (last-resort YouTube fallback).
 
 ```bash
-npm i -g github:srvjha/sidedoor     # builds on install and adds the `sidedoor` binary
+npm i -g github:srvjha/sidedoor     # adds the `sidedoor` binary (prebuilt, zero deps)
 sidedoor check                      # live probe of every source
 ```
 
