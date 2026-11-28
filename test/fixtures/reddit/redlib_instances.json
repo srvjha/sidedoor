@@ -1,0 +1,59 @@
+{
+  "updated": "2026-11-27",
+  "instances": [
+    {
+      "url": "https://safereddit.com",
+      "country": "US",
+      "version": "v0.69.0",
+      "description": "SFW only"
+    },
+    {
+      "url": "https://redlib.cow.rip",
+      "country": "IN",
+      "version": "v0.40.0",
+      "cloudflare": true
+    },
+    {
+      "url": "https://redlib.nadeko.net",
+      "country": "CL",
+      "version": "v0.40.0",
+      "description": "I don't like reddit."
+    },
+    {
+      "url": "https://redlib.reallyaweso.me",
+      "country": "DE",
+      "version": "v0.69.0",
+      "description": "A reallyaweso.me redlib instance!"
+    },
+    {
+      "url": "https://redlib.thepixora.com",
+      "country": "CA",
+      "version": "v0.40.0",
+      "cloudflare": true
+    },
+    {
+      "url": "https://redlib.hbubli.cc",
+      "country": "DE",
+      "version": "v0.36.0",
+      "description": "redlib instance by hbubli.cc"
+    },
+    {
+      "url": "https://redlib.utilibre.org",
+      "country": "DE",
+      "version": "v0.36.0",
+      "cloudflare": true,
+      "description": "Privacy-focused public instance protected by Anubis"
+    },
+    {
+      "url": "https://redlib.zanity.net",
+      "country": "US",
+      "version": "v0.36.0"
+    },
+    {
+      "onion": "http://red.lpoaj7z2zkajuhgnlltpeqh3zyq7wk2iyeggqaduhgxhyajtdt2j7wad.onion",
+      "country": "DE",
+      "version": "v0.35.1",
+      "description": "Onion of red.artemislena.eu"
+    }
+  ]
+}

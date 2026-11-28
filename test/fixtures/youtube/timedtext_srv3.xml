@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8" ?><timedtext format="3">
+<body>
+<p t="0" d="2779">Hey, this is the definitive course on Claude Code for beginners.</p>
+<p t="3240" d="4219">I use Claude Code every day to manage a business that does over $4 million a year in profit.</p>
+<p t="7780" d="4380">I also teach over 2,000 people how to use Claude Code, both for personal and then corporate</p>
+<p t="12160" d="1080">or professional tasks.</p>
+<p t="13259" d="1981">So this is more or less what I do all day.</p>
+<p t="15619" d="3420">Once you understand what I&#39;m about to show you in this course, it&#39;s no small stretch</p>
+<p t="19039" d="2660">to say that Claude Code will augment your productivity.</p>
+<p t="21800" d="3939">You&#39;ll gain leverage in areas that you probably didn&#39;t even realize that you had, and that&#39;s</p>
+<p t="25739" d="2741">both for software engineering and also other parts of your life.</p>
+<p t="28480" d="3980">The focus here is not software per se, so you don&#39;t need to have a technical background</p>
+<p t="32460" d="1399">to understand what I&#39;m going to tell you.</p>
+<p t="34119" d="4221">I&#39;ll make sure to start slow and build concepts on each other naturally and gradually so that</p>
+<p t="38340" d="1099">everybody here is on the same page.</p>
+<p t="39579" d="2280">So no fluff, here&#39;s what you guys are going to learn in this course.</p>
+<p t="42020" d="3980">We&#39;re going to start with the basics by downloading and then setting up Claude Code ourselves.</p>
+<p t="46420" d="4220">I&#39;ll then teach you all about integrated development environments or IDEs.</p>
+<p t="50939" d="3441">There&#39;s several on the market, and I&#39;m going to walk you guys through the three most commonly</p>
+<p t="54380" d="1739">used ones so that we&#39;re all on the same page.</p>
+<p t="56740" d="3479">Afterwards, I&#39;ll show you how to set up your project brain, which is also known as the</p>
+<p t="60219" d="1140">cloud.md file.</p>
+<p t="61899" d="3661">Once we&#39;re done with that, we&#39;ll use Claude Code to actually build something because the</p>
+<p t="65560" d="2599">focus of this whole course is on practical building.</p>
+<p t="68719" d="3160">We&#39;ll build a simple web app hosted live on the internet, which I hope you guys learn</p>
+<p t="71879" d="2181">by doing, not just sitting around and listening to me.</p>
+<p t="74400" d="4220">After that, we&#39;ll cover the cloud directory, the subagents folder, and a bunch of functionality</p>
+<p t="78620" d="1500">that not a lot of people know about.</p>
+<p t="80579" d="3841">We&#39;ll then cover Claude Codes, various modes, including their plan mode, which you guys might</p>
+<p t="84420" d="4319">have heard about, dangerously skip permissions mode, which gained a fair amount of notoriety</p>
+<p t="88739" d="2780">recently, and how to use them, as well as use them safely.</p>
+<p t="92060" d="3899">We&#39;ll then cover complex project builds using plan mode and what I just showed you guys.</p>
+<p t="96500" d="3379">After that, we&#39;ll cover context management, which is quite the term right now.</p>
+<p t="100060" d="3679">I&#39;ll teach you guys all about how to manage your context efficiently, avoid context rot,</p>
+<p t="103840" d="2860">and ensure that your prompts are built and structured in a high ROI way.</p>
+<p t="107200" d="3019">I&#39;ll run you through every slash command and Claude Code and how to use all of them.</p>
+<p t="110640" d="3060">We&#39;ll then cover hooks, which are custom scripts that you guys can fire automatically</p>
+<p t="113700" d="2039">before or after every Claude Code tool call.</p>
+<p t="115980" d="839">Very useful to know.</p>
+<p t="117000" d="3980">I&#39;ll then talk about Claude Code skills, which is basically how to create these skill files</p>
+<p t="120980" d="2679">that turn Claude Code into a bunch of different specialized agents.</p>
+<p t="123900" d="2759">We&#39;ll then cover model context protocol and how to set it up effectively.</p>
+<p t="127120" d="3660">I&#39;ll talk about a handful of automated systems that you guys can quickly build with model</p>
+<p t="130780" d="2000">context protocol, including email managers.</p>
+<p t="132860" d="1660">You can build your own bookkeeper and more.</p>
+<p t="135080" d="4780">I&#39;ll cover Claude Code plugins and marketplaces, the Chrome DevTools integration, which is</p>
+<p t="139860" d="5579">on a connection between Claude Code and Chrome that enables you to collect data from sources</p>
+<p t="145439" d="980">that don&#39;t have APIs.</p>
+<p t="146620" d="1299">It&#39;s very, very valuable to learn.</p>
+<p t="148599" d="3000">We&#39;ll then cover Claude Code subagents with scoped tool access.</p>
+<p t="151900" d="3720">I&#39;ll talk about their new agent team feature and how to use them productively and then</p>
+<p t="155620" d="3560">get work trees and session mobility, which essentially will allow you to spin up parallel</p>
+<p t="159180" d="4560">cloud sessions without a lot of the downsides and issues that things like a cloud bot or</p>
+<p t="163740" d="2739">open cloud have unfortunately resulted in.</p>
+<p t="166879" d="1521">Finally, we&#39;ll cover scaling and deployment.</p>
+<p t="168400" d="3840">Basically, how to take your automations and run them in production using modal webhooks,</p>
+<p t="172360" d="1920">GitHub actions and Claude Code on the web.</p>
+<p t="174840" d="1259">So we&#39;ve got quite a lot to cover.</p>
+<p t="176259" d="4081">Let&#39;s just dive right into it with the first, which is how to set up Claude Code as a total</p>
+<p t="180340" d="280">beginner.</p>
+<p t="180740" d="2560">So the first thing we have to do is we actually have to purchase Claude Code.</p>
+<p t="183379" d="4220">And the reason why is because they don&#39;t offer it for their free plan at zero dollars.</p>
+<p t="187900" d="4079">In order to have access to Claude Code, you need at least their pro plan for everyday</p>
+<p t="191979" d="601">productivity.</p>
+<p t="192960" d="1859">I&#39;d recommend this if you guys are starting out.</p>
+<p t="194819" d="3120">The money that you spend on a subscription like this is.</p>
+<p t="199060" d="5479">So small compared to the massive productivity benefits that despite the fact that at 17</p>
+<p t="204539" d="2400">dollars, I personally would not even raise an eyebrow.</p>
+<p t="207340" d="3940">It&#39;s no small stretch to say that Claude Code probably delivers me productivity benefits</p>
+<p t="211280" d="5039">on the order of 10 to 15 thousand dollars a month, because it&#39;s not only just skilled</p>
+<p t="216319" d="3840">as a developer might be, which allows me to build systems that alleviate stresses and</p>
+<p t="220159" d="2980">strain in my life, but it&#39;s much more than a developer as well.</p>
+<p t="223139" d="1721">It&#39;s basically my second brain at this point.</p>
+<p t="225080" d="3280">After you click, try Claude, it&#39;ll take you to a page where you have to log in.</p>
+<p t="228580" d="2820">And once you&#39;re done, you can then create your account for the very first time.</p>
+<p t="231800" d="1380">So I&#39;d select both of these.</p>
+<p t="233360" d="3359">I&#39;m not going to subscribe to occasional product updates because my email inbox is</p>
+<p t="236719" d="480">busy enough.</p>
+<p t="237580" d="2700">And then you have an onboarding screen with some personal information.</p>
+<p t="240520" d="959">So I&#39;m just going to fill that out.</p>
+<p t="241479" d="1280">And then once I&#39;m done, circle back.</p>
+<p t="242879" d="1301">OK, so I&#39;m Canadian.</p>
+<p t="244360" d="3739">And unfortunately, our dollars convert quite poorly to freedom dollars.</p>
+<p t="248340" d="3740">So the 17 dollars that we saw earlier is 28 dollars in my own currency.</p>
+<p t="252080" d="4179">I&#39;m going to click Get Pro Plan and then walk through the payment details below.</p>
+<p t="256339" d="1761">Cool. And now I have a Claude subscription.</p>
+<p t="258339" d="1901">This is all that you need in order to get set up.</p>
+<p t="260319" d="1200">Everything else is totally free.</p>
+<p t="261600" d="3279">From here on out, the simplest way to get up and running with Claude code is just</p>
+<p t="264879" d="1520">opening up a terminal instance.</p>
+<p t="266680" d="1820">That&#39;ll seem pretty intimidating to a lot of you.</p>
+<p t="268500" d="1819">So I&#39;m not just going to show you how to do it in the terminal.</p>
+<p t="270420" d="3240">I&#39;m also going to show you how to do it using what&#39;s called their graphical user</p>
+<p t="273660" d="2359">interface, which they put together four or five months ago.</p>
+<p t="276199" d="3500">Any resource that I show you throughout this course is probably going to look a</p>
+<p t="279699" d="3320">little different by the time that you look at it versus when I&#39;m looking at it.</p>
+<p t="283019" d="3940">And that&#39;s because Claude code, Anthropic and just AI tools in general change</p>
+<p t="286959" d="3661">really quickly, especially since most of the developers are also using Claude code.</p>
+<p t="290740" d="1920">So it kind of multiplies the productivity here.</p>
+<p t="293100" d="4299">What&#39;s important is not the specific layout, the colors, the words on the screen.</p>
+<p t="297720" d="2039">What&#39;s more important is that you just know how to find it.</p>
+<p t="299959" d="4221">And so the number one resource that I personally use to look up advanced Claude</p>
+<p t="304180" d="2420">code features is in the Claude code documentation.</p>
+<p t="306600" d="4679">It&#39;s at code dot Claude dot com slash docs, whatever language you speak,</p>
+<p t="311279" d="3240">just pump in there and then it&#39;ll automatically translate that over to.</p>
+<p t="314620" d="3519">So the Claude code docs specify that in order to install Claude code in your</p>
+<p t="318139" d="3500">system for the first time, you can run what&#39;s called a curl command here.</p>
+<p t="321860" d="3779">If you&#39;re running a Windows PowerShell, you know, you can run this Windows CMD.</p>
+<p t="325699" d="2801">You can run that just so we&#39;re all on the same page here.</p>
+<p t="328540" d="3580">When you have little snippets of text like this, what they&#39;re telling you to do</p>
+<p t="332120" d="3060">is basically to open up a terminal or a command prompt.</p>
+<p t="335180" d="4300">So on Mac OS, Linux or WSL, which are all different operating systems,</p>
+<p t="339720" d="2219">in order to open up a terminal, you just type terminal.</p>
+<p t="342740" d="2099">When you do so, you then get a terminal.</p>
+<p t="344899" d="2680">Now, this terminal might look a little intimidating to you if it&#39;s your first</p>
+<p t="347579" d="2740">time ever using something like that, but don&#39;t worry about it too much.</p>
+<p t="350339" d="3161">I just wanted to show you guys how easy it is to get set up with Claude code in this.</p>
+<p t="353699" d="2961">And then afterwards, as mentioned, we&#39;ll do the graphical user interface stuff.</p>
+<p t="357060" d="1379">OK, so this is what it looks like on Mac.</p>
+<p t="358459" d="3701">If you guys are on a Windows, then you&#39;ll have to use the Windows key search bar.</p>
+<p t="362220" d="2880">Then to look up something like CMD or command prompt.</p>
+<p t="365180" d="2360">At the end of it, you&#39;ll get something that looks pretty similar to this.</p>
+<p t="367720" d="3640">From here on out, all we have to do is we have to copy over the command that it gives us.</p>
+<p t="371699" d="2861">So because we want a native install and I&#39;m in Mac OS,</p>
+<p t="374639" d="1541">I&#39;m just going to copy over this command.</p>
+<p t="376439" d="2340">You can also click this little button over here and then alt tap back.</p>
+<p t="379220" d="1940">I&#39;m going to paste it in and press enter from here on out.</p>
+<p t="381199" d="2260">A bunch of complicated things are going to occur.</p>
+<p t="383620" d="2639">If you don&#39;t already have it installed, may take you a little bit longer.</p>
+<p t="386600" d="1839">But now we&#39;re good to go.</p>
+<p t="388600" d="1479">Claude code is installed on our computer.</p>
+<p t="390360" d="2740">Once you&#39;re done with all that, all you have to do in order to use Claude</p>
+<p t="393100" d="2640">is just type the word Claude directly into your terminal.</p>
+<p t="395879" d="1020">It&#39;s really that easy.</p>
+<p t="396959" d="3721">Now, if it&#39;s the very first time that you&#39;re logging in, you&#39;ll also have to authenticate.</p>
+<p t="400819" d="2721">And it&#39;ll ask you to do so automatically when you open this stuff up.</p>
+<p t="403860" d="4140">If not, you can also type backslash L-O-G-I-N.</p>
+<p t="408439" d="3760">Once you click this, it&#39;ll tell you Claude code can be used with your Claude subscription</p>
+<p t="412199" d="3200">or build based on API usage through your console account.</p>
+<p t="415779" d="1581">How would you like to set up?</p>
+<p t="417639" d="3041">Now, in our case, we&#39;re using the cheapest, most effective method,</p>
+<p t="420680" d="2639">which is the Pro, Max, Team or Enterprise subscription.</p>
+<p t="423680" d="3040">It&#39;s also the most straightforward, which is why it&#39;s the one that I used in this course.</p>
+<p t="427019" d="1201">I&#39;m just going to click Enter.</p>
+<p t="428819" d="3481">And then it&#39;ll then log you into your Claude account,</p>
+<p t="432420" d="1359">the one that you just set up a moment ago.</p>
+<p t="433920" d="1820">Once we&#39;re done, you&#39;re all set up for Claude code.</p>
+<p t="435860" d="2380">You can close this window, then Alt Tab back.</p>
+<p t="438439" d="2760">And you&#39;ll see that it&#39;s going to say just press Enter to continue.</p>
+<p t="441420" d="1620">Now, just so we&#39;re all on the same page here,</p>
+<p t="443279" d="4300">all we&#39;ve really done so far is we&#39;ve just opened up a chat interface with an AI model.</p>
+<p t="447579" d="3440">It&#39;s just instead of it being in like a nice desktop application or on the web,</p>
+</body>
+</timedtext>
