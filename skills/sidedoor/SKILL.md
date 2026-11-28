@@ -6,7 +6,7 @@ description: Read and search community sites that WebSearch/WebFetch cannot reac
 # sidedoor
 
 `sidedoor` is a CLI that prints one JSON envelope per call. Run it with Bash:
-`sidedoor ...` if installed, otherwise ask the user to install it: `npm i -g github:srvjha/sidedoor`.
+`sidedoor ...` if installed, otherwise ask the user to install it: `npm i -g https://github.com/srvjha/sidedoor/tarball/main`.
 
 ## When to use which command
 

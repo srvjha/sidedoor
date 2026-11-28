@@ -5,7 +5,7 @@
 `sidedoor` is a free, open-source TypeScript CLI and Claude Code skill. It gives agents Reddit, X/Twitter, Hacker News, YouTube, Bluesky, LinkedIn, GitHub, Stack Exchange, Lobsters, Discourse, Substack, Hugging Face, arXiv, Mastodon and the open web. Results arrive as one compact JSON envelope with real date filtering and honest errors. It has zero runtime dependencies and needs no API keys.
 
 ```bash
-npm i -g github:srvjha/sidedoor
+npm i -g https://github.com/srvjha/sidedoor/tarball/main
 sidedoor search "claude code" --since 7d
 ```
 
@@ -63,7 +63,7 @@ On top of the routes:
 Requires Node.js 20+. yt-dlp is optional (last-resort YouTube fallback).
 
 ```bash
-npm i -g github:srvjha/sidedoor     # adds the `sidedoor` binary (prebuilt, zero deps)
+npm i -g https://github.com/srvjha/sidedoor/tarball/main     # adds the `sidedoor` binary (prebuilt, zero deps)
 sidedoor check                      # live probe of every source
 ```
 
