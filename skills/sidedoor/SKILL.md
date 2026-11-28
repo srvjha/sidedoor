@@ -58,11 +58,19 @@ Exit codes: `0` items returned, `66` ran fine but nothing matched, `1` runtime e
 
 X keyword search has no free anonymous route. It works only after the user turns on their own X session. That is opt-in and carries real risk: automated use may break X's Terms of Service, and the account can be rate-limited, locked or suspended.
 
-**When the user's question involves X/Twitter, or "what people are saying" where X matters:**
+**Ask upfront, before any research, even if the user never mentioned X.** This applies to any open research question: opinions or sentiment ("what are people saying"), comparisons, trends, launch reactions, product, market or tech research, or anything that spans several sources. X is often where these conversations happen, so the user should get to decide.
+
+**Skip the question** only for narrow tasks that clearly don't need X search:
+- reading a specific URL (an X post URL is read without a login)
+- a transcript
+- a request limited to named non-X sources ("only HN", "Reddit threads about...")
+- jobs, papers or GitHub issues
+
+Steps:
 
 1. Run `sidedoor login status`. It's read-only and never shows cookies.
 2. If X is enabled, use `sidedoor x search`. `sidedoor search` also includes X automatically.
-3. If X is not enabled, **ask the user before you start researching. Don't silently skip X.** Use one short message like this:
+3. If X is not enabled, **ask the user before you run any research command. Don't silently skip X.** Make it your first reply, in one short message like this:
    > X search needs your own X login (opt-in; X may rate-limit or restrict accounts used this way, so a secondary account is safer). Want to enable it? You'd run this in your own terminal:
    > `node "${CLAUDE_PLUGIN_ROOT}/bin/sidedoor.js" login x`
    > (or `sidedoor login x` if you installed the CLI with npm). It asks you to type I ACCEPT, then for the `auth_token` and `ct0` cookies from x.com (browser DevTools → Application → Cookies).

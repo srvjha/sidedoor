@@ -1,7 +1,7 @@
 import { SidedoorError, type ErrorCode } from './types.js';
 import { cacheGet, cachePut, getCooldown, setCooldown } from './cache.js';
 
-export const VERSION = '0.1.2';
+export const VERSION = '0.1.3';
 
 export const UA = {
   sidedoor: `sidedoor/${VERSION} (+https://github.com/srvjha/sidedoor; read-only research CLI)`,

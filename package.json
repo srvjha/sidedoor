@@ -1,6 +1,6 @@
 {
   "name": "@srvjha/sidedoor",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Let AI agents read and search community sites that harness web search can't reach: Reddit, X, Hacker News, YouTube, Bluesky, LinkedIn and more. Free, keyless, zero runtime dependencies.",
   "type": "module",
   "bin": {
