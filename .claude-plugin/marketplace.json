@@ -1,0 +1,17 @@
+{
+  "name": "sidedoor",
+  "description": "sidedoor: community-web research for Claude Code (Reddit, X, HN, YouTube, Bluesky, LinkedIn and more).",
+  "owner": {
+    "name": "Saurav Jha",
+    "url": "https://github.com/srvjha"
+  },
+  "plugins": [
+    {
+      "name": "sidedoor",
+      "source": "./",
+      "description": "Read and search Reddit, X, Hacker News, YouTube, Bluesky, LinkedIn, GitHub, Stack Exchange and more: the sites harness WebSearch/WebFetch can't reach or date-filter. Free, keyless, bundled CLI.",
+      "category": "productivity",
+      "keywords": ["research", "reddit", "hacker-news", "x", "youtube", "bluesky"]
+    }
+  ]
+}

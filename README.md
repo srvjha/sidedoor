@@ -2,11 +2,11 @@
 
 **Let AI agents read and search the community web that their built-in web tools can't reach.**
 
-`sidedoor` is a free, open-source TypeScript CLI and Claude Code skill. It gives agents Reddit, X/Twitter, Hacker News, YouTube, Bluesky, LinkedIn, GitHub, Stack Exchange, Lobsters, Discourse, Substack, Hugging Face, arXiv, Mastodon and the open web. Results arrive as one compact JSON envelope with real date filtering and honest errors. It has zero runtime dependencies and needs no API keys.
+`sidedoor` is a free, open-source Claude Code plugin with a bundled TypeScript CLI. It gives agents Reddit, X/Twitter, Hacker News, YouTube, Bluesky, LinkedIn, GitHub, Stack Exchange, Lobsters, Discourse, Substack, Hugging Face, arXiv, Mastodon and the open web. Results arrive as one compact JSON envelope with real date filtering and honest errors. It has zero runtime dependencies and needs no API keys.
 
 ```bash
-npm i -g https://github.com/srvjha/sidedoor/tarball/main
-sidedoor search "claude code" --since 7d
+/plugin install sidedoor --marketplace srvjha/sidedoor     # in Claude Code
+sidedoor search "claude code" --since 7d                    # or the CLI
 ```
 
 ## Why harness web tools fail here
@@ -60,16 +60,26 @@ On top of the routes:
 
 ## Install
 
-Requires Node.js 20+. yt-dlp is optional (last-resort YouTube fallback).
+**As a Claude Code plugin (recommended).** The plugin bundles the CLI, so there's nothing else to install. It needs Node.js 20+.
+
+```
+/plugin install sidedoor --marketplace srvjha/sidedoor
+```
+
+On older Claude Code versions, add the marketplace first: `/plugin marketplace add srvjha/sidedoor`, then `/plugin install sidedoor@sidedoor`. From a shell: `claude plugin install sidedoor --marketplace srvjha/sidedoor`.
+
+Then just ask, for example "what is Reddit saying about Cursor this week?". You can also invoke the skill directly with `/sidedoor:sidedoor`.
+
+**As a standalone CLI** (other agents, scripts, Codex):
 
 ```bash
 npm i -g https://github.com/srvjha/sidedoor/tarball/main     # adds the `sidedoor` binary (prebuilt, zero deps)
-sidedoor check                      # live probe of every source
+sidedoor check                                              # live probe of every source
 ```
 
-**Claude Code skill:** copy `skills/sidedoor` into `~/.claude/skills/` (or your project's `.claude/skills/`). The skill tells the agent which command to use, how to read the envelope, and that it must **ask you before any login**.
+**Skill only** (other skill-aware agents): `npx skills add srvjha/sidedoor`, with the CLI installed as above.
 
-Optional free keys: `GITHUB_TOKEN` (higher GitHub limits, discussions), `BRAVE_API_KEY` (reliable general web search).
+yt-dlp is optional: it's the last-resort YouTube fallback. Optional free keys: `GITHUB_TOKEN` (higher GitHub limits, discussions) and `BRAVE_API_KEY` (reliable general web search).
 
 ## Quickstart
 

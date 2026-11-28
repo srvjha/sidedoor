@@ -13,7 +13,8 @@
     "dist",
     "skills",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    ".claude-plugin"
   ],
   "engines": {
     "node": ">=20"

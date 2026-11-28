@@ -6,7 +6,7 @@ description: Read and search community sites that WebSearch/WebFetch cannot reac
 # sidedoor
 
 `sidedoor` is a CLI that prints one JSON envelope per call. Run it with Bash:
-`sidedoor ...` if installed, otherwise ask the user to install it: `npm i -g https://github.com/srvjha/sidedoor/tarball/main`.
+`sidedoor ...`. Installing the plugin puts `sidedoor` on PATH. If the command isn't found, run `node "${CLAUDE_PLUGIN_ROOT}/bin/sidedoor.js" ...`. If that path doesn't exist either (the skill was copied without the plugin), ask the user to install it: `/plugin install sidedoor --marketplace srvjha/sidedoor` or `npm i -g https://github.com/srvjha/sidedoor/tarball/main`.
 
 ## When to use which command
 
