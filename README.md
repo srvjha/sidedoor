@@ -5,19 +5,29 @@
 `sidedoor` is a free, open-source TypeScript CLI and Claude Code skill. It gives agents Reddit, X/Twitter, Hacker News, YouTube, Bluesky, LinkedIn, GitHub, Stack Exchange, Lobsters, Discourse, Substack, Hugging Face, arXiv, Mastodon and the open web. Results arrive as one compact JSON envelope with real date filtering and honest errors. It has zero runtime dependencies and needs no API keys.
 
 ```bash
-npx -y @srvjha/sidedoor search "claude code" --since 7d
+npm i -g github:srvjha/sidedoor
+sidedoor search "claude code" --since 7d
 ```
 
 ## Why harness web tools fail here
 
-Agent harness `WebSearch`/`WebFetch` tools are built for articles. Community sites defeat them:
+Measured in Claude Code on 2026-11-28 with its built-in `WebSearch` and `WebFetch`. Full log: [bench/harness-arm.md](bench/harness-arm.md).
 
-- **Reddit** blocks anonymous datacenter clients (403 / "blocked by network security"), and old.reddit is walled too.
-- **X** serves a JS shell with no post text, and has no anonymous search.
-- **YouTube** pages contain no transcript, and search engines can't filter "uploaded this week".
-- **Hacker News comment search** and **Bluesky search** aren't exposed through general search engines at all.
-- **LinkedIn** answers bots with HTTP 999 or a login wall.
-- **Date windows** ("last 7 days") are mostly ignored by general web search, so agents get stale results presented as fresh.
+| Attempt | What the harness got |
+|---|---|
+| `WebSearch` limited to reddit.com | **Refused:** `domains not accessible to our user agent` |
+| `WebFetch` on a Reddit thread | **Refused:** `unable to fetch from www.reddit.com` |
+| `WebFetch` on an x.com post | **HTTP 402 Payment Required**: no text, no counts, no replies |
+| `WebFetch` on a YouTube watch page | 790-character page shell, **no transcript** |
+| `WebFetch` on Bluesky search | 13 bytes (`Bluesky`): an empty JS app shell |
+| `WebFetch` on a 235-comment HN thread | 40k of 142k characters verbatim, **the rest replaced by a model summary** |
+| `WebSearch` for "HN comments, last 2 days" / "YouTube this week" | **0 of 10** and **1 of 10** results inside the window: search engines don't filter by date |
+
+The cause is **identity and policy, not capability**. Harness tools run on the vendor's servers and announce themselves as an AI crawler. Reddit blocks that user agent and licenses its data instead, and X answers AI fetchers with `402`. The harness honours those blocks. Search engines index community sites late and thinly, and can't filter by upload or post date.
+
+sidedoor runs **on your machine** and uses plain HTTP against the public side doors these sites leave open for other reasons. It doesn't use a headless browser. The side doors include embed and unfurl APIs (FxTwitter, X syndication), public app APIs (the Bluesky AppView, YouTube innertube, Algolia HN), and archives and mirrors (Arctic Shift, Redlib). Login-based routes stay off unless you opt in.
+
+The harness is still better at news articles and blogs. Use both: harness search for discovery, sidedoor for the community layer.
 
 ## How sidedoor gets in
 
@@ -53,8 +63,8 @@ On top of the routes:
 Requires Node.js 20+. yt-dlp is optional (last-resort YouTube fallback).
 
 ```bash
-npx -y @srvjha/sidedoor --help      # no install
-npm i -g @srvjha/sidedoor           # or install the `sidedoor` binary
+npm i -g github:srvjha/sidedoor     # builds on install and adds the `sidedoor` binary
+sidedoor check                      # live probe of every source
 ```
 
 **Claude Code skill:** copy `skills/sidedoor` into `~/.claude/skills/` (or your project's `.claude/skills/`). The skill tells the agent which command to use, how to read the envelope, and that it must **ask you before any login**.
@@ -128,8 +138,46 @@ Non-interactive use needs `--i-accept-the-risk`, and `SIDEDOOR_DISABLE_LOGINS=1`
 npm run build && node bench/run.mjs --n 3     # writes bench/results/latest.{json,md}
 ```
 
-<!-- BENCHMARK:START (filled in by the orchestrator: CLI arm + harness arm, see bench/harness-arm.md) -->
-_Results pending._
+<!-- BENCHMARK:START -->
+Run on 2026-11-28 from one machine (macOS, Node 24, residential connection in India), with **no logins** for any tool. The CLI arm is N=3 per task; the verdict is the majority, with ties going to the worse verdict. Expected facts are fetched live from each upstream API, not from any tool's output.
+
+| arm | pass | partial | error | false success | no command | tasks covered |
+|---|---|---|---|---|---|---|
+| **sidedoor** | **23** | 0 | 1 | **0** | 0 | 24/24 |
+| [rsrc](https://github.com/SamuelZ12/research-sources) | 9 | 5 | 3 | 0 | 7 | 17/24 |
+| Claude Code `WebSearch` + `WebFetch` | 2 | 4 | 8 | 0 | n/a | 14 tasks run |
+
+**Where the harness breaks** (details in [bench/harness-arm.md](bench/harness-arm.md)):
+- **Reddit:** search refused and fetch refused.
+- **X:** posts return `402`.
+- **YouTube:** no transcript.
+- **Bluesky:** an empty app shell.
+- **Date windows:** HN and YouTube searches had 0/10 and 1/10 results inside the window.
+- **Large HN threads:** model-summarized after 40k characters.
+
+**Where rsrc breaks, without its optional logins:**
+- **Reddit search:** needs the Ego Lite browser.
+- **X replies:** rejects nested replies (`url_mismatch`, 2 of 35+ replies).
+- **YouTube search:** has no date filter (3/10 this week).
+- **"Me at the zoo":** no transcript.
+- **Removed reddit posts:** reads lose the title.
+- **No command** for HN comment search, Bluesky, LinkedIn jobs, GitHub, arXiv, Lobsters or multi-source search.
+
+**Where sidedoor loses or is honest about limits:**
+- **X keyword search:** no free anonymous route, so it returns `auth_required` and suggests Bluesky. rsrc fails here too.
+- **`x timeline`:** 1 of 3 runs was rate-limited by X's syndication CDN.
+- **Speed on shared tasks:** rsrc is faster, with a median of 1.0 s vs 1.6 s.
+- **Default comment caps:** sidedoor's are smaller (HN Dropbox: 21 items vs 51). Use `--comments N`.
+- **News articles and blogs:** the harness is better.
+
+**Token cost on the 9 tasks both CLIs pass:** sidedoor's median is **1,433 tokens** per call, against **3,389** for rsrc (2.4x less). For an HN thread it's 3,430 vs 13,663; for a YouTube search 1,529 vs 6,132.
+
+Per-task table: [bench/results/latest.md](bench/results/latest.md). To reproduce: `npm run build && node bench/run.mjs --n 3`.
+
+**Caveats:**
+- The sidedoor author wrote the tasks and the judge, so 7 tasks favour sidedoor by construction; they're marked "no command".
+- Everything ran on one machine and one network, on one day.
+- Upstream routes change, so rerun before quoting the numbers.
 <!-- BENCHMARK:END -->
 
 ## sidedoor vs rsrc
@@ -138,7 +186,7 @@ _Results pending._
 
 | | sidedoor | rsrc |
 |---|---|---|
-| Runtime | Node 20+, zero deps, `npx` | Python (uv), yt-dlp for YouTube |
+| Runtime | Node 20+, zero runtime deps | Python (uv), yt-dlp for YouTube |
 | Reddit search | global + subreddit without extra software | requires the Ego Lite browser running |
 | X replies | nested tree with depth/parent and paging | rejects nested replies as `url_mismatch` |
 | HN | stories **and comments**, points/author filters | stories only |

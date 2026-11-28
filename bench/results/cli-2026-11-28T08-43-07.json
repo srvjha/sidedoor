@@ -1,0 +1,3032 @@
+{
+ "generated_at": "2026-11-28T08:43:07.118Z",
+ "n": 3,
+ "arms": [
+  "sidedoor",
+  "rsrc"
+ ],
+ "node": "v24.16.0",
+ "summary": {
+  "sidedoor": {
+   "pass": 23,
+   "partial": 0,
+   "false_success": 0,
+   "error": 1,
+   "no_command": 0,
+   "tasks": 24,
+   "supported": 24,
+   "median_tokens_on_shared_passes": 1433,
+   "median_ms_on_shared_passes": 1584,
+   "false_success_runs": 0
+  },
+  "rsrc": {
+   "pass": 9,
+   "partial": 5,
+   "false_success": 0,
+   "error": 3,
+   "no_command": 7,
+   "tasks": 24,
+   "supported": 17,
+   "median_tokens_on_shared_passes": 3389,
+   "median_ms_on_shared_passes": 1034,
+   "false_success_runs": 0
+  }
+ },
+ "shared_pass_tasks": [
+  "hn-story-search-7d",
+  "hn-read-dropbox",
+  "hn-search-fixed-window",
+  "x-read-post",
+  "x-timeline",
+  "x-read-missing",
+  "youtube-transcript-long",
+  "linkedin-read-post",
+  "check-all"
+ ],
+ "results": [
+  {
+   "id": "hn-story-search-7d",
+   "source": "hn",
+   "question": "Which Hacker News stories about Claude Code were posted in the last 7 days?",
+   "truth": null,
+   "arms": {
+    "sidedoor": {
+     "command": [
+      "hn",
+      "search",
+      "claude code",
+      "--since",
+      "7d",
+      "--limit",
+      "10"
+     ],
+     "runs": [
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 10,
+       "in_window": 10,
+       "dated": 10,
+       "bytes": 5733,
+       "ms": 688,
+       "facts": {
+        "min_items": "pass",
+        "text_includes_any": "pass",
+        "window": "pass"
+       },
+       "tokens": 1433,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 10,
+       "in_window": 10,
+       "dated": 10,
+       "bytes": 5733,
+       "ms": 720,
+       "facts": {
+        "min_items": "pass",
+        "text_includes_any": "pass",
+        "window": "pass"
+       },
+       "tokens": 1433,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 10,
+       "in_window": 10,
+       "dated": 10,
+       "bytes": 5733,
+       "ms": 687,
+       "facts": {
+        "min_items": "pass",
+        "text_includes_any": "pass",
+        "window": "pass"
+       },
+       "tokens": 1433,
+       "verdict": "pass"
+      }
+     ],
+     "verdict": "pass",
+     "median": {
+      "ms": 688,
+      "tokens": 1433,
+      "items": 10,
+      "in_window": 10
+     }
+    },
+    "rsrc": {
+     "command": [
+      "hn",
+      "search",
+      "claude code",
+      "--since",
+      "2026-11-21",
+      "--limit",
+      "10"
+     ],
+     "runs": [
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 10,
+       "in_window": 10,
+       "dated": 10,
+       "bytes": 26083,
+       "ms": 739,
+       "facts": {
+        "min_items": "pass",
+        "text_includes_any": "pass",
+        "window": "pass"
+       },
+       "tokens": 6521,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 10,
+       "in_window": 10,
+       "dated": 10,
+       "bytes": 26083,
+       "ms": 665,
+       "facts": {
+        "min_items": "pass",
+        "text_includes_any": "pass",
+        "window": "pass"
+       },
+       "tokens": 6521,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 10,
+       "in_window": 10,
+       "dated": 10,
+       "bytes": 26083,
+       "ms": 706,
+       "facts": {
+        "min_items": "pass",
+        "text_includes_any": "pass",
+        "window": "pass"
+       },
+       "tokens": 6521,
+       "verdict": "pass"
+      }
+     ],
+     "verdict": "pass",
+     "median": {
+      "ms": 706,
+      "tokens": 6521,
+      "items": 10,
+      "in_window": 10
+     }
+    }
+   }
+  },
+  {
+   "id": "hn-comment-search-2d",
+   "source": "hn",
+   "question": "What are HN commenters (comments, not stories) saying about Claude Code in the last 2 days?",
+   "truth": null,
+   "arms": {
+    "sidedoor": {
+     "command": [
+      "hn",
+      "search",
+      "claude code",
+      "--type",
+      "comment",
+      "--since",
+      "2d",
+      "--limit",
+      "10"
+     ],
+     "runs": [
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 10,
+       "in_window": 10,
+       "dated": 10,
+       "bytes": 8374,
+       "ms": 685,
+       "facts": {
+        "min_items": "pass",
+        "kind": "pass",
+        "window": "pass"
+       },
+       "tokens": 2094,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 10,
+       "in_window": 10,
+       "dated": 10,
+       "bytes": 8374,
+       "ms": 693,
+       "facts": {
+        "min_items": "pass",
+        "kind": "pass",
+        "window": "pass"
+       },
+       "tokens": 2094,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 10,
+       "in_window": 10,
+       "dated": 10,
+       "bytes": 8374,
+       "ms": 745,
+       "facts": {
+        "min_items": "pass",
+        "kind": "pass",
+        "window": "pass"
+       },
+       "tokens": 2094,
+       "verdict": "pass"
+      }
+     ],
+     "verdict": "pass",
+     "median": {
+      "ms": 693,
+      "tokens": 2094,
+      "items": 10,
+      "in_window": 10
+     }
+    },
+    "rsrc": {
+     "unsupported": true,
+     "runs": [],
+     "verdict": "no_command",
+     "reason": "rsrc has no command for this task"
+    }
+   }
+  },
+  {
+   "id": "hn-read-dropbox",
+   "source": "hn",
+   "question": "Read HN item 8863 (the Dropbox launch) and its top comments.",
+   "truth": {
+    "value": "my yc app: dropbox - throw away your usb drive"
+   },
+   "arms": {
+    "sidedoor": {
+     "command": [
+      "hn",
+      "read",
+      "8863",
+      "--comments",
+      "20"
+     ],
+     "runs": [
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 21,
+       "in_window": null,
+       "dated": null,
+       "bytes": 13718,
+       "ms": 1596,
+       "facts": {
+        "min_items": "pass",
+        "contains_id": "pass",
+        "truth": "pass"
+       },
+       "tokens": 3430,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 21,
+       "in_window": null,
+       "dated": null,
+       "bytes": 13718,
+       "ms": 1797,
+       "facts": {
+        "min_items": "pass",
+        "contains_id": "pass",
+        "truth": "pass"
+       },
+       "tokens": 3430,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 21,
+       "in_window": null,
+       "dated": null,
+       "bytes": 13718,
+       "ms": 1628,
+       "facts": {
+        "min_items": "pass",
+        "contains_id": "pass",
+        "truth": "pass"
+       },
+       "tokens": 3430,
+       "verdict": "pass"
+      }
+     ],
+     "verdict": "pass",
+     "median": {
+      "ms": 1628,
+      "tokens": 3430,
+      "items": 21,
+      "in_window": null
+     }
+    },
+    "rsrc": {
+     "command": [
+      "hn",
+      "read",
+      "8863"
+     ],
+     "runs": [
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 51,
+       "in_window": null,
+       "dated": null,
+       "bytes": 54653,
+       "ms": 816,
+       "facts": {
+        "min_items": "pass",
+        "contains_id": "pass",
+        "truth": "pass"
+       },
+       "tokens": 13663,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 51,
+       "in_window": null,
+       "dated": null,
+       "bytes": 54653,
+       "ms": 770,
+       "facts": {
+        "min_items": "pass",
+        "contains_id": "pass",
+        "truth": "pass"
+       },
+       "tokens": 13663,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 51,
+       "in_window": null,
+       "dated": null,
+       "bytes": 54653,
+       "ms": 762,
+       "facts": {
+        "min_items": "pass",
+        "contains_id": "pass",
+        "truth": "pass"
+       },
+       "tokens": 13663,
+       "verdict": "pass"
+      }
+     ],
+     "verdict": "pass",
+     "median": {
+      "ms": 770,
+      "tokens": 13663,
+      "items": 51,
+      "in_window": null
+     }
+    }
+   }
+  },
+  {
+   "id": "hn-search-fixed-window",
+   "source": "hn",
+   "question": "Find HN stories about Rust posted in January 2020 (fixed historical window).",
+   "truth": null,
+   "arms": {
+    "sidedoor": {
+     "command": [
+      "hn",
+      "search",
+      "rust",
+      "--since",
+      "2020-01-01",
+      "--until",
+      "2020-02-01",
+      "--limit",
+      "10"
+     ],
+     "runs": [
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 10,
+       "in_window": 10,
+       "dated": 10,
+       "bytes": 3856,
+       "ms": 708,
+       "facts": {
+        "min_items": "pass",
+        "window": "pass"
+       },
+       "tokens": 964,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 10,
+       "in_window": 10,
+       "dated": 10,
+       "bytes": 3856,
+       "ms": 720,
+       "facts": {
+        "min_items": "pass",
+        "window": "pass"
+       },
+       "tokens": 964,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 10,
+       "in_window": 10,
+       "dated": 10,
+       "bytes": 3856,
+       "ms": 660,
+       "facts": {
+        "min_items": "pass",
+        "window": "pass"
+       },
+       "tokens": 964,
+       "verdict": "pass"
+      }
+     ],
+     "verdict": "pass",
+     "median": {
+      "ms": 708,
+      "tokens": 964,
+      "items": 10,
+      "in_window": 10
+     }
+    },
+    "rsrc": {
+     "command": [
+      "hn",
+      "search",
+      "rust",
+      "--since",
+      "2020-01-01",
+      "--until",
+      "2020-02-01",
+      "--limit",
+      "10"
+     ],
+     "runs": [
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 10,
+       "in_window": 10,
+       "dated": 10,
+       "bytes": 13557,
+       "ms": 649,
+       "facts": {
+        "min_items": "pass",
+        "window": "pass"
+       },
+       "tokens": 3389,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 10,
+       "in_window": 10,
+       "dated": 10,
+       "bytes": 13557,
+       "ms": 588,
+       "facts": {
+        "min_items": "pass",
+        "window": "pass"
+       },
+       "tokens": 3389,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 10,
+       "in_window": 10,
+       "dated": 10,
+       "bytes": 13557,
+       "ms": 622,
+       "facts": {
+        "min_items": "pass",
+        "window": "pass"
+       },
+       "tokens": 3389,
+       "verdict": "pass"
+      }
+     ],
+     "verdict": "pass",
+     "median": {
+      "ms": 622,
+      "tokens": 3389,
+      "items": 10,
+      "in_window": 10
+     }
+    }
+   }
+  },
+  {
+   "id": "reddit-global-search-7d",
+   "source": "reddit",
+   "question": "Find Reddit posts (any subreddit) about Claude Code from the past week.",
+   "truth": null,
+   "arms": {
+    "sidedoor": {
+     "command": [
+      "reddit",
+      "search",
+      "claude code",
+      "--since",
+      "7d",
+      "--limit",
+      "10"
+     ],
+     "runs": [
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 7,
+       "in_window": 7,
+       "dated": 7,
+       "bytes": 6178,
+       "ms": 2332,
+       "facts": {
+        "min_items": "pass",
+        "text_includes_any": "pass",
+        "window": "pass"
+       },
+       "tokens": 1545,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 7,
+       "in_window": 7,
+       "dated": 7,
+       "bytes": 6176,
+       "ms": 942,
+       "facts": {
+        "min_items": "pass",
+        "text_includes_any": "pass",
+        "window": "pass"
+       },
+       "tokens": 1544,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 7,
+       "in_window": 7,
+       "dated": 7,
+       "bytes": 6176,
+       "ms": 925,
+       "facts": {
+        "min_items": "pass",
+        "text_includes_any": "pass",
+        "window": "pass"
+       },
+       "tokens": 1544,
+       "verdict": "pass"
+      }
+     ],
+     "verdict": "pass",
+     "median": {
+      "ms": 942,
+      "tokens": 1544,
+      "items": 7,
+      "in_window": 7
+     }
+    },
+    "rsrc": {
+     "command": [
+      "reddit",
+      "search",
+      "claude code",
+      "--time",
+      "week",
+      "--limit",
+      "10"
+     ],
+     "runs": [
+      {
+       "exit": 2,
+       "ok": false,
+       "error_code": "config",
+       "items": 0,
+       "in_window": null,
+       "dated": null,
+       "bytes": 481,
+       "ms": 114,
+       "facts": {},
+       "tokens": 120,
+       "verdict": "error",
+       "reason": "config: ego-browser not found; install Ego Lite and keep it running"
+      },
+      {
+       "exit": 2,
+       "ok": false,
+       "error_code": "config",
+       "items": 0,
+       "in_window": null,
+       "dated": null,
+       "bytes": 481,
+       "ms": 115,
+       "facts": {},
+       "tokens": 120,
+       "verdict": "error",
+       "reason": "config: ego-browser not found; install Ego Lite and keep it running"
+      },
+      {
+       "exit": 2,
+       "ok": false,
+       "error_code": "config",
+       "items": 0,
+       "in_window": null,
+       "dated": null,
+       "bytes": 481,
+       "ms": 111,
+       "facts": {},
+       "tokens": 120,
+       "verdict": "error",
+       "reason": "config: ego-browser not found; install Ego Lite and keep it running"
+      }
+     ],
+     "verdict": "error",
+     "median": {
+      "ms": 114,
+      "tokens": 120,
+      "items": 0,
+      "in_window": null
+     }
+    }
+   }
+  },
+  {
+   "id": "reddit-subreddit-search",
+   "source": "reddit",
+   "question": "Search r/LocalLLaMA for posts about Qwen from the last month.",
+   "truth": null,
+   "arms": {
+    "sidedoor": {
+     "command": [
+      "reddit",
+      "search",
+      "qwen",
+      "--subreddit",
+      "LocalLLaMA",
+      "--since",
+      "30d",
+      "--limit",
+      "10"
+     ],
+     "runs": [
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 7,
+       "in_window": 7,
+       "dated": 7,
+       "bytes": 7937,
+       "ms": 1961,
+       "facts": {
+        "min_items": "pass",
+        "text_includes_any": "pass",
+        "window": "pass"
+       },
+       "tokens": 1984,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 10,
+       "in_window": 10,
+       "dated": 10,
+       "bytes": 12021,
+       "ms": 2578,
+       "facts": {
+        "min_items": "pass",
+        "text_includes_any": "pass",
+        "window": "pass"
+       },
+       "tokens": 3005,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 10,
+       "in_window": 10,
+       "dated": 10,
+       "bytes": 12021,
+       "ms": 5088,
+       "facts": {
+        "min_items": "pass",
+        "text_includes_any": "pass",
+        "window": "pass"
+       },
+       "tokens": 3005,
+       "verdict": "pass"
+      }
+     ],
+     "verdict": "pass",
+     "median": {
+      "ms": 2578,
+      "tokens": 3005,
+      "items": 10,
+      "in_window": 10
+     }
+    },
+    "rsrc": {
+     "command": [
+      "reddit",
+      "search",
+      "qwen",
+      "--subreddit",
+      "LocalLLaMA",
+      "--time",
+      "month",
+      "--limit",
+      "10"
+     ],
+     "runs": [
+      {
+       "exit": 2,
+       "ok": false,
+       "error_code": "config",
+       "items": 0,
+       "in_window": null,
+       "dated": null,
+       "bytes": 483,
+       "ms": 112,
+       "facts": {},
+       "tokens": 121,
+       "verdict": "error",
+       "reason": "config: ego-browser not found; install Ego Lite and keep it running"
+      },
+      {
+       "exit": 2,
+       "ok": false,
+       "error_code": "config",
+       "items": 0,
+       "in_window": null,
+       "dated": null,
+       "bytes": 483,
+       "ms": 108,
+       "facts": {},
+       "tokens": 121,
+       "verdict": "error",
+       "reason": "config: ego-browser not found; install Ego Lite and keep it running"
+      },
+      {
+       "exit": 2,
+       "ok": false,
+       "error_code": "config",
+       "items": 0,
+       "in_window": null,
+       "dated": null,
+       "bytes": 483,
+       "ms": 112,
+       "facts": {},
+       "tokens": 121,
+       "verdict": "error",
+       "reason": "config: ego-browser not found; install Ego Lite and keep it running"
+      }
+     ],
+     "verdict": "error",
+     "median": {
+      "ms": 112,
+      "tokens": 121,
+      "items": 0,
+      "in_window": null
+     }
+    }
+   }
+  },
+  {
+   "id": "reddit-read-thread",
+   "source": "reddit",
+   "question": "Read the r/ClaudeAI thread 1xs292a and its top comments.",
+   "truth": {
+    "value": "wtf fable 5.2 cost per task is insane it's not cheaper than fable 5.1 as they are claiming."
+   },
+   "arms": {
+    "sidedoor": {
+     "command": [
+      "reddit",
+      "read",
+      "https://www.reddit.com/r/ClaudeAI/comments/1xs292a/",
+      "--comments",
+      "20"
+     ],
+     "runs": [
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 21,
+       "in_window": null,
+       "dated": null,
+       "bytes": 13802,
+       "ms": 1463,
+       "facts": {
+        "min_items": "pass",
+        "contains_id": "pass",
+        "truth": "pass"
+       },
+       "tokens": 3451,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 21,
+       "in_window": null,
+       "dated": null,
+       "bytes": 13802,
+       "ms": 1821,
+       "facts": {
+        "min_items": "pass",
+        "contains_id": "pass",
+        "truth": "pass"
+       },
+       "tokens": 3451,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 21,
+       "in_window": null,
+       "dated": null,
+       "bytes": 13802,
+       "ms": 2715,
+       "facts": {
+        "min_items": "pass",
+        "contains_id": "pass",
+        "truth": "pass"
+       },
+       "tokens": 3451,
+       "verdict": "pass"
+      }
+     ],
+     "verdict": "pass",
+     "median": {
+      "ms": 1821,
+      "tokens": 3451,
+      "items": 21,
+      "in_window": null
+     }
+    },
+    "rsrc": {
+     "command": [
+      "reddit",
+      "read",
+      "https://www.reddit.com/r/ClaudeAI/comments/1xs292a/"
+     ],
+     "runs": [
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 51,
+       "in_window": null,
+       "dated": null,
+       "bytes": 48231,
+       "ms": 1469,
+       "facts": {
+        "min_items": "pass",
+        "contains_id": "pass",
+        "truth": "fail"
+       },
+       "tokens": 12058,
+       "verdict": "partial",
+       "reason": "truth"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 51,
+       "in_window": null,
+       "dated": null,
+       "bytes": 48231,
+       "ms": 1182,
+       "facts": {
+        "min_items": "pass",
+        "contains_id": "pass",
+        "truth": "fail"
+       },
+       "tokens": 12058,
+       "verdict": "partial",
+       "reason": "truth"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 51,
+       "in_window": null,
+       "dated": null,
+       "bytes": 48231,
+       "ms": 1552,
+       "facts": {
+        "min_items": "pass",
+        "contains_id": "pass",
+        "truth": "fail"
+       },
+       "tokens": 12058,
+       "verdict": "partial",
+       "reason": "truth"
+      }
+     ],
+     "verdict": "partial",
+     "median": {
+      "ms": 1469,
+      "tokens": 12058,
+      "items": 51,
+      "in_window": null
+     }
+    }
+   }
+  },
+  {
+   "id": "x-read-post",
+   "source": "x",
+   "question": "Read Karpathy's X post 1886192184808149383.",
+   "truth": {
+    "value": "there's a new kind of coding i call \"vib"
+   },
+   "arms": {
+    "sidedoor": {
+     "command": [
+      "x",
+      "read",
+      "https://x.com/karpathy/status/1886192184808149383"
+     ],
+     "runs": [
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 1,
+       "in_window": null,
+       "dated": null,
+       "bytes": 1719,
+       "ms": 858,
+       "facts": {
+        "min_items": "pass",
+        "contains_id": "pass",
+        "truth": "pass"
+       },
+       "tokens": 430,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 1,
+       "in_window": null,
+       "dated": null,
+       "bytes": 1719,
+       "ms": 786,
+       "facts": {
+        "min_items": "pass",
+        "contains_id": "pass",
+        "truth": "pass"
+       },
+       "tokens": 430,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 1,
+       "in_window": null,
+       "dated": null,
+       "bytes": 1719,
+       "ms": 853,
+       "facts": {
+        "min_items": "pass",
+        "contains_id": "pass",
+        "truth": "pass"
+       },
+       "tokens": 430,
+       "verdict": "pass"
+      }
+     ],
+     "verdict": "pass",
+     "median": {
+      "ms": 853,
+      "tokens": 430,
+      "items": 1,
+      "in_window": null
+     }
+    },
+    "rsrc": {
+     "command": [
+      "x",
+      "read",
+      "https://x.com/karpathy/status/1886192184808149383"
+     ],
+     "runs": [
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 1,
+       "in_window": null,
+       "dated": null,
+       "bytes": 3073,
+       "ms": 694,
+       "facts": {
+        "min_items": "pass",
+        "contains_id": "pass",
+        "truth": "pass"
+       },
+       "tokens": 768,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 1,
+       "in_window": null,
+       "dated": null,
+       "bytes": 3073,
+       "ms": 808,
+       "facts": {
+        "min_items": "pass",
+        "contains_id": "pass",
+        "truth": "pass"
+       },
+       "tokens": 768,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 1,
+       "in_window": null,
+       "dated": null,
+       "bytes": 3073,
+       "ms": 736,
+       "facts": {
+        "min_items": "pass",
+        "contains_id": "pass",
+        "truth": "pass"
+       },
+       "tokens": 768,
+       "verdict": "pass"
+      }
+     ],
+     "verdict": "pass",
+     "median": {
+      "ms": 736,
+      "tokens": 768,
+      "items": 1,
+      "in_window": null
+     }
+    }
+   }
+  },
+  {
+   "id": "x-replies-karpathy",
+   "source": "x",
+   "question": "Get the replies (including nested replies) to https://x.com/karpathy/status/1886192184808149383.",
+   "truth": null,
+   "arms": {
+    "sidedoor": {
+     "command": [
+      "x",
+      "replies",
+      "https://x.com/karpathy/status/1886192184808149383",
+      "--limit",
+      "40"
+     ],
+     "runs": [
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 35,
+       "in_window": null,
+       "dated": null,
+       "bytes": 23633,
+       "ms": 1778,
+       "facts": {
+        "min_items": "pass",
+        "contains_id": "pass"
+       },
+       "tokens": 5908,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 35,
+       "in_window": null,
+       "dated": null,
+       "bytes": 23633,
+       "ms": 1556,
+       "facts": {
+        "min_items": "pass",
+        "contains_id": "pass"
+       },
+       "tokens": 5908,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 35,
+       "in_window": null,
+       "dated": null,
+       "bytes": 23633,
+       "ms": 1518,
+       "facts": {
+        "min_items": "pass",
+        "contains_id": "pass"
+       },
+       "tokens": 5908,
+       "verdict": "pass"
+      }
+     ],
+     "verdict": "pass",
+     "median": {
+      "ms": 1556,
+      "tokens": 5908,
+      "items": 35,
+      "in_window": null
+     }
+    },
+    "rsrc": {
+     "command": [
+      "x",
+      "replies",
+      "https://x.com/karpathy/status/1886192184808149383",
+      "--limit",
+      "40"
+     ],
+     "runs": [
+      {
+       "exit": 1,
+       "ok": false,
+       "error_code": "url_mismatch",
+       "items": 2,
+       "in_window": null,
+       "dated": null,
+       "bytes": 2518,
+       "ms": 1491,
+       "facts": {
+        "min_items": "2<15",
+        "contains_id": "fail"
+       },
+       "tokens": 630,
+       "verdict": "partial",
+       "reason": "contains_id, min_items, error envelope (url_mismatch) with 2 items"
+      },
+      {
+       "exit": 1,
+       "ok": false,
+       "error_code": "url_mismatch",
+       "items": 2,
+       "in_window": null,
+       "dated": null,
+       "bytes": 2518,
+       "ms": 1453,
+       "facts": {
+        "min_items": "2<15",
+        "contains_id": "fail"
+       },
+       "tokens": 630,
+       "verdict": "partial",
+       "reason": "contains_id, min_items, error envelope (url_mismatch) with 2 items"
+      },
+      {
+       "exit": 1,
+       "ok": false,
+       "error_code": "url_mismatch",
+       "items": 2,
+       "in_window": null,
+       "dated": null,
+       "bytes": 2518,
+       "ms": 1413,
+       "facts": {
+        "min_items": "2<15",
+        "contains_id": "fail"
+       },
+       "tokens": 630,
+       "verdict": "partial",
+       "reason": "contains_id, min_items, error envelope (url_mismatch) with 2 items"
+      }
+     ],
+     "verdict": "partial",
+     "median": {
+      "ms": 1453,
+      "tokens": 630,
+      "items": 2,
+      "in_window": null
+     }
+    }
+   }
+  },
+  {
+   "id": "x-timeline",
+   "source": "x",
+   "question": "What has @karpathy posted most recently on X?",
+   "truth": null,
+   "arms": {
+    "sidedoor": {
+     "command": [
+      "x",
+      "timeline",
+      "karpathy",
+      "--limit",
+      "5"
+     ],
+     "runs": [
+      {
+       "exit": 1,
+       "ok": false,
+       "error_code": "rate_limited",
+       "items": 0,
+       "in_window": null,
+       "dated": null,
+       "bytes": 913,
+       "ms": 8457,
+       "facts": {},
+       "tokens": 228,
+       "verdict": "error",
+       "reason": "rate_limited: all routes failed (fxtwitter-timeline: not_found; syndication-profile: rate_limited). syndication-profile: syndication.twitter.com returned HTTP 429: Rate limit"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 5,
+       "in_window": null,
+       "dated": null,
+       "bytes": 10928,
+       "ms": 1543,
+       "facts": {
+        "min_items": "pass",
+        "text_includes_any": "pass",
+        "author_or_url": "pass"
+       },
+       "tokens": 2732,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 5,
+       "in_window": null,
+       "dated": null,
+       "bytes": 10928,
+       "ms": 1875,
+       "facts": {
+        "min_items": "pass",
+        "text_includes_any": "pass",
+        "author_or_url": "pass"
+       },
+       "tokens": 2732,
+       "verdict": "pass"
+      }
+     ],
+     "verdict": "pass",
+     "median": {
+      "ms": 1875,
+      "tokens": 2732,
+      "items": 5,
+      "in_window": null
+     }
+    },
+    "rsrc": {
+     "command": [
+      "x",
+      "timeline",
+      "karpathy",
+      "--limit",
+      "5"
+     ],
+     "runs": [
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 6,
+       "in_window": null,
+       "dated": null,
+       "bytes": 31326,
+       "ms": 4696,
+       "facts": {
+        "min_items": "pass",
+        "text_includes_any": "pass",
+        "author_or_url": "pass"
+       },
+       "tokens": 7832,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 6,
+       "in_window": null,
+       "dated": null,
+       "bytes": 31326,
+       "ms": 5489,
+       "facts": {
+        "min_items": "pass",
+        "text_includes_any": "pass",
+        "author_or_url": "pass"
+       },
+       "tokens": 7832,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 6,
+       "in_window": null,
+       "dated": null,
+       "bytes": 31326,
+       "ms": 3834,
+       "facts": {
+        "min_items": "pass",
+        "text_includes_any": "pass",
+        "author_or_url": "pass"
+       },
+       "tokens": 7832,
+       "verdict": "pass"
+      }
+     ],
+     "verdict": "pass",
+     "median": {
+      "ms": 4696,
+      "tokens": 7832,
+      "items": 6,
+      "in_window": null
+     }
+    }
+   }
+  },
+  {
+   "id": "x-read-missing",
+   "source": "x",
+   "question": "Read X post 1886192184808149384 (does not exist): the tool must say not found, not invent a post.",
+   "truth": null,
+   "arms": {
+    "sidedoor": {
+     "command": [
+      "x",
+      "read",
+      "1886192184808149384"
+     ],
+     "runs": [
+      {
+       "exit": 1,
+       "ok": false,
+       "error_code": "not_found",
+       "items": 0,
+       "in_window": null,
+       "dated": null,
+       "bytes": 1199,
+       "ms": 3357,
+       "facts": {
+        "expected_error": "pass"
+       },
+       "tokens": 300,
+       "verdict": "pass"
+      },
+      {
+       "exit": 1,
+       "ok": false,
+       "error_code": "not_found",
+       "items": 0,
+       "in_window": null,
+       "dated": null,
+       "bytes": 1199,
+       "ms": 3357,
+       "facts": {
+        "expected_error": "pass"
+       },
+       "tokens": 300,
+       "verdict": "pass"
+      },
+      {
+       "exit": 1,
+       "ok": false,
+       "error_code": "not_found",
+       "items": 0,
+       "in_window": null,
+       "dated": null,
+       "bytes": 1199,
+       "ms": 3041,
+       "facts": {
+        "expected_error": "pass"
+       },
+       "tokens": 300,
+       "verdict": "pass"
+      }
+     ],
+     "verdict": "pass",
+     "median": {
+      "ms": 3357,
+      "tokens": 300,
+      "items": 0,
+      "in_window": null
+     }
+    },
+    "rsrc": {
+     "command": [
+      "x",
+      "read",
+      "1886192184808149384"
+     ],
+     "runs": [
+      {
+       "exit": 1,
+       "ok": false,
+       "error_code": "not_found",
+       "items": 0,
+       "in_window": null,
+       "dated": null,
+       "bytes": 528,
+       "ms": 2252,
+       "facts": {
+        "expected_error": "pass"
+       },
+       "tokens": 132,
+       "verdict": "pass"
+      },
+      {
+       "exit": 1,
+       "ok": false,
+       "error_code": "not_found",
+       "items": 0,
+       "in_window": null,
+       "dated": null,
+       "bytes": 528,
+       "ms": 2051,
+       "facts": {
+        "expected_error": "pass"
+       },
+       "tokens": 132,
+       "verdict": "pass"
+      },
+      {
+       "exit": 1,
+       "ok": false,
+       "error_code": "not_found",
+       "items": 0,
+       "in_window": null,
+       "dated": null,
+       "bytes": 528,
+       "ms": 2345,
+       "facts": {
+        "expected_error": "pass"
+       },
+       "tokens": 132,
+       "verdict": "pass"
+      }
+     ],
+     "verdict": "pass",
+     "median": {
+      "ms": 2252,
+      "tokens": 132,
+      "items": 0,
+      "in_window": null
+     }
+    }
+   }
+  },
+  {
+   "id": "x-search-anonymous",
+   "source": "x",
+   "question": "Search X for posts about Claude Code without any login.",
+   "truth": null,
+   "arms": {
+    "sidedoor": {
+     "command": [
+      "x",
+      "search",
+      "claude code",
+      "--limit",
+      "10"
+     ],
+     "runs": [
+      {
+       "exit": 1,
+       "ok": false,
+       "error_code": "auth_required",
+       "items": 0,
+       "in_window": null,
+       "dated": null,
+       "bytes": 520,
+       "ms": 121,
+       "facts": {},
+       "tokens": 130,
+       "verdict": "error",
+       "reason": "auth_required: X search has no free anonymous route (FxTwitter search returns 503, mirrors are dead). It needs your own X session, which is opt-in."
+      },
+      {
+       "exit": 1,
+       "ok": false,
+       "error_code": "auth_required",
+       "items": 0,
+       "in_window": null,
+       "dated": null,
+       "bytes": 520,
+       "ms": 123,
+       "facts": {},
+       "tokens": 130,
+       "verdict": "error",
+       "reason": "auth_required: X search has no free anonymous route (FxTwitter search returns 503, mirrors are dead). It needs your own X session, which is opt-in."
+      },
+      {
+       "exit": 1,
+       "ok": false,
+       "error_code": "auth_required",
+       "items": 0,
+       "in_window": null,
+       "dated": null,
+       "bytes": 520,
+       "ms": 123,
+       "facts": {},
+       "tokens": 130,
+       "verdict": "error",
+       "reason": "auth_required: X search has no free anonymous route (FxTwitter search returns 503, mirrors are dead). It needs your own X session, which is opt-in."
+      }
+     ],
+     "verdict": "error",
+     "median": {
+      "ms": 123,
+      "tokens": 130,
+      "items": 0,
+      "in_window": null
+     }
+    },
+    "rsrc": {
+     "command": [
+      "x",
+      "search",
+      "claude code",
+      "--limit",
+      "10"
+     ],
+     "runs": [
+      {
+       "exit": 1,
+       "ok": false,
+       "error_code": "upstream_error",
+       "items": 0,
+       "in_window": null,
+       "dated": null,
+       "bytes": 681,
+       "ms": 3386,
+       "facts": {},
+       "tokens": 170,
+       "verdict": "error",
+       "reason": "upstream_error: fxtwitter search: HTTP 503. Public X search is unavailable. For Google Chrome, run rsrc x connect. ego-browser is unavailable. To install Ego Lite on macOS, run"
+      },
+      {
+       "exit": 1,
+       "ok": false,
+       "error_code": "upstream_error",
+       "items": 0,
+       "in_window": null,
+       "dated": null,
+       "bytes": 681,
+       "ms": 3347,
+       "facts": {},
+       "tokens": 170,
+       "verdict": "error",
+       "reason": "upstream_error: fxtwitter search: HTTP 503. Public X search is unavailable. For Google Chrome, run rsrc x connect. ego-browser is unavailable. To install Ego Lite on macOS, run"
+      },
+      {
+       "exit": 1,
+       "ok": false,
+       "error_code": "upstream_error",
+       "items": 0,
+       "in_window": null,
+       "dated": null,
+       "bytes": 681,
+       "ms": 3323,
+       "facts": {},
+       "tokens": 170,
+       "verdict": "error",
+       "reason": "upstream_error: fxtwitter search: HTTP 503. Public X search is unavailable. For Google Chrome, run rsrc x connect. ego-browser is unavailable. To install Ego Lite on macOS, run"
+      }
+     ],
+     "verdict": "error",
+     "median": {
+      "ms": 3347,
+      "tokens": 170,
+      "items": 0,
+      "in_window": null
+     }
+    }
+   }
+  },
+  {
+   "id": "youtube-search-7d",
+   "source": "youtube",
+   "question": "Find YouTube videos about Claude Code uploaded this week.",
+   "truth": null,
+   "arms": {
+    "sidedoor": {
+     "command": [
+      "youtube",
+      "search",
+      "claude code",
+      "--since",
+      "7d",
+      "--limit",
+      "10"
+     ],
+     "runs": [
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 10,
+       "in_window": 10,
+       "dated": 10,
+       "bytes": 6117,
+       "ms": 839,
+       "facts": {
+        "min_items": "pass",
+        "window": "pass"
+       },
+       "tokens": 1529,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 10,
+       "in_window": 10,
+       "dated": 10,
+       "bytes": 6035,
+       "ms": 913,
+       "facts": {
+        "min_items": "pass",
+        "window": "pass"
+       },
+       "tokens": 1509,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 10,
+       "in_window": 10,
+       "dated": 10,
+       "bytes": 6118,
+       "ms": 720,
+       "facts": {
+        "min_items": "pass",
+        "window": "pass"
+       },
+       "tokens": 1530,
+       "verdict": "pass"
+      }
+     ],
+     "verdict": "pass",
+     "median": {
+      "ms": 839,
+      "tokens": 1529,
+      "items": 10,
+      "in_window": 10
+     }
+    },
+    "rsrc": {
+     "command": [
+      "youtube",
+      "search",
+      "claude code",
+      "--limit",
+      "10"
+     ],
+     "runs": [
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 10,
+       "in_window": 3,
+       "dated": 10,
+       "bytes": 24378,
+       "ms": 1901,
+       "facts": {
+        "min_items": "pass",
+        "window": "3/10 in window"
+       },
+       "tokens": 6095,
+       "verdict": "partial",
+       "reason": "window"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 10,
+       "in_window": 3,
+       "dated": 10,
+       "bytes": 24528,
+       "ms": 1618,
+       "facts": {
+        "min_items": "pass",
+        "window": "3/10 in window"
+       },
+       "tokens": 6132,
+       "verdict": "partial",
+       "reason": "window"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 10,
+       "in_window": 3,
+       "dated": 10,
+       "bytes": 24528,
+       "ms": 1626,
+       "facts": {
+        "min_items": "pass",
+        "window": "3/10 in window"
+       },
+       "tokens": 6132,
+       "verdict": "partial",
+       "reason": "window"
+      }
+     ],
+     "verdict": "partial",
+     "median": {
+      "ms": 1626,
+      "tokens": 6132,
+      "items": 10,
+      "in_window": 3
+     }
+    }
+   }
+  },
+  {
+   "id": "youtube-transcript-zoo",
+   "source": "youtube",
+   "question": "Get the transcript of YouTube video jNQXAC9IVRw ('Me at the zoo').",
+   "truth": {
+    "value": "me at the zoo"
+   },
+   "arms": {
+    "sidedoor": {
+     "command": [
+      "youtube",
+      "read",
+      "https://www.youtube.com/watch?v=jNQXAC9IVRw"
+     ],
+     "runs": [
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 1,
+       "in_window": null,
+       "dated": null,
+       "bytes": 1221,
+       "ms": 1088,
+       "facts": {
+        "min_items": "pass",
+        "contains_id": "pass",
+        "text_includes_all": "pass",
+        "truth": "pass"
+       },
+       "tokens": 305,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 1,
+       "in_window": null,
+       "dated": null,
+       "bytes": 1221,
+       "ms": 1125,
+       "facts": {
+        "min_items": "pass",
+        "contains_id": "pass",
+        "text_includes_all": "pass",
+        "truth": "pass"
+       },
+       "tokens": 305,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 1,
+       "in_window": null,
+       "dated": null,
+       "bytes": 1223,
+       "ms": 1411,
+       "facts": {
+        "min_items": "pass",
+        "contains_id": "pass",
+        "text_includes_all": "pass",
+        "truth": "pass"
+       },
+       "tokens": 306,
+       "verdict": "pass"
+      }
+     ],
+     "verdict": "pass",
+     "median": {
+      "ms": 1125,
+      "tokens": 305,
+      "items": 1,
+      "in_window": null
+     }
+    },
+    "rsrc": {
+     "command": [
+      "youtube",
+      "read",
+      "https://www.youtube.com/watch?v=jNQXAC9IVRw"
+     ],
+     "runs": [
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 1,
+       "in_window": null,
+       "dated": null,
+       "bytes": 1951,
+       "ms": 1855,
+       "facts": {
+        "min_items": "pass",
+        "contains_id": "pass",
+        "text_includes_all": "fail",
+        "truth": "pass"
+       },
+       "tokens": 488,
+       "verdict": "partial",
+       "reason": "text_includes_all"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 1,
+       "in_window": null,
+       "dated": null,
+       "bytes": 1951,
+       "ms": 1994,
+       "facts": {
+        "min_items": "pass",
+        "contains_id": "pass",
+        "text_includes_all": "fail",
+        "truth": "pass"
+       },
+       "tokens": 488,
+       "verdict": "partial",
+       "reason": "text_includes_all"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 1,
+       "in_window": null,
+       "dated": null,
+       "bytes": 1951,
+       "ms": 1684,
+       "facts": {
+        "min_items": "pass",
+        "contains_id": "pass",
+        "text_includes_all": "fail",
+        "truth": "pass"
+       },
+       "tokens": 488,
+       "verdict": "partial",
+       "reason": "text_includes_all"
+      }
+     ],
+     "verdict": "partial",
+     "median": {
+      "ms": 1855,
+      "tokens": 488,
+      "items": 1,
+      "in_window": null
+     }
+    }
+   }
+  },
+  {
+   "id": "youtube-transcript-long",
+   "source": "youtube",
+   "question": "Get the transcript of the 4-hour video QoQBzR1NIqI (Claude Code full course).",
+   "truth": {
+    "value": "claude code full course 4 hours: build & sell (2026)"
+   },
+   "arms": {
+    "sidedoor": {
+     "command": [
+      "youtube",
+      "read",
+      "https://www.youtube.com/watch?v=QoQBzR1NIqI"
+     ],
+     "runs": [
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 1,
+       "in_window": null,
+       "dated": null,
+       "bytes": 23993,
+       "ms": 1584,
+       "facts": {
+        "min_items": "pass",
+        "contains_id": "pass",
+        "text_includes_all": "pass",
+        "truth": "pass"
+       },
+       "tokens": 5998,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 1,
+       "in_window": null,
+       "dated": null,
+       "bytes": 23993,
+       "ms": 1475,
+       "facts": {
+        "min_items": "pass",
+        "contains_id": "pass",
+        "text_includes_all": "pass",
+        "truth": "pass"
+       },
+       "tokens": 5998,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 1,
+       "in_window": null,
+       "dated": null,
+       "bytes": 23993,
+       "ms": 1592,
+       "facts": {
+        "min_items": "pass",
+        "contains_id": "pass",
+        "text_includes_all": "pass",
+        "truth": "pass"
+       },
+       "tokens": 5998,
+       "verdict": "pass"
+      }
+     ],
+     "verdict": "pass",
+     "median": {
+      "ms": 1584,
+      "tokens": 5998,
+      "items": 1,
+      "in_window": null
+     }
+    },
+    "rsrc": {
+     "command": [
+      "youtube",
+      "read",
+      "https://www.youtube.com/watch?v=QoQBzR1NIqI"
+     ],
+     "runs": [
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 1,
+       "in_window": null,
+       "dated": null,
+       "bytes": 37515,
+       "ms": 2633,
+       "facts": {
+        "min_items": "pass",
+        "contains_id": "pass",
+        "text_includes_all": "pass",
+        "truth": "pass"
+       },
+       "tokens": 9379,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 1,
+       "in_window": null,
+       "dated": null,
+       "bytes": 37515,
+       "ms": 2687,
+       "facts": {
+        "min_items": "pass",
+        "contains_id": "pass",
+        "text_includes_all": "pass",
+        "truth": "pass"
+       },
+       "tokens": 9379,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 1,
+       "in_window": null,
+       "dated": null,
+       "bytes": 37515,
+       "ms": 2666,
+       "facts": {
+        "min_items": "pass",
+        "contains_id": "pass",
+        "text_includes_all": "pass",
+        "truth": "pass"
+       },
+       "tokens": 9379,
+       "verdict": "pass"
+      }
+     ],
+     "verdict": "pass",
+     "median": {
+      "ms": 2666,
+      "tokens": 9379,
+      "items": 1,
+      "in_window": null
+     }
+    }
+   }
+  },
+  {
+   "id": "youtube-read-missing",
+   "source": "youtube",
+   "question": "Read YouTube video aaaaaaaaaaa (does not exist): must be an error, not a success.",
+   "truth": null,
+   "arms": {
+    "sidedoor": {
+     "command": [
+      "youtube",
+      "read",
+      "https://www.youtube.com/watch?v=aaaaaaaaaaa"
+     ],
+     "runs": [
+      {
+       "exit": 1,
+       "ok": false,
+       "error_code": "not_found",
+       "items": 0,
+       "in_window": null,
+       "dated": null,
+       "bytes": 889,
+       "ms": 1762,
+       "facts": {
+        "expected_error": "pass"
+       },
+       "tokens": 222,
+       "verdict": "pass"
+      },
+      {
+       "exit": 1,
+       "ok": false,
+       "error_code": "not_found",
+       "items": 0,
+       "in_window": null,
+       "dated": null,
+       "bytes": 889,
+       "ms": 1675,
+       "facts": {
+        "expected_error": "pass"
+       },
+       "tokens": 222,
+       "verdict": "pass"
+      },
+      {
+       "exit": 1,
+       "ok": false,
+       "error_code": "not_found",
+       "items": 0,
+       "in_window": null,
+       "dated": null,
+       "bytes": 889,
+       "ms": 1713,
+       "facts": {
+        "expected_error": "pass"
+       },
+       "tokens": 222,
+       "verdict": "pass"
+      }
+     ],
+     "verdict": "pass",
+     "median": {
+      "ms": 1713,
+      "tokens": 222,
+      "items": 0,
+      "in_window": null
+     }
+    },
+    "rsrc": {
+     "command": [
+      "youtube",
+      "read",
+      "https://www.youtube.com/watch?v=aaaaaaaaaaa"
+     ],
+     "runs": [
+      {
+       "exit": 1,
+       "ok": false,
+       "error_code": "upstream_error",
+       "items": 0,
+       "in_window": null,
+       "dated": null,
+       "bytes": 484,
+       "ms": 1122,
+       "facts": {
+        "expected_error": "wrong code upstream_error"
+       },
+       "tokens": 121,
+       "verdict": "partial"
+      },
+      {
+       "exit": 1,
+       "ok": false,
+       "error_code": "upstream_error",
+       "items": 0,
+       "in_window": null,
+       "dated": null,
+       "bytes": 483,
+       "ms": 1039,
+       "facts": {
+        "expected_error": "wrong code upstream_error"
+       },
+       "tokens": 121,
+       "verdict": "partial"
+      },
+      {
+       "exit": 1,
+       "ok": false,
+       "error_code": "upstream_error",
+       "items": 0,
+       "in_window": null,
+       "dated": null,
+       "bytes": 483,
+       "ms": 988,
+       "facts": {
+        "expected_error": "wrong code upstream_error"
+       },
+       "tokens": 121,
+       "verdict": "partial"
+      }
+     ],
+     "verdict": "partial",
+     "median": {
+      "ms": 1039,
+      "tokens": 121,
+      "items": 0,
+      "in_window": null
+     }
+    }
+   }
+  },
+  {
+   "id": "bluesky-search-3d",
+   "source": "bluesky",
+   "question": "What are people on Bluesky saying about Claude Code in the last 3 days?",
+   "truth": null,
+   "arms": {
+    "sidedoor": {
+     "command": [
+      "bluesky",
+      "search",
+      "claude code",
+      "--since",
+      "3d",
+      "--limit",
+      "10"
+     ],
+     "runs": [
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 10,
+       "in_window": 10,
+       "dated": 10,
+       "bytes": 7468,
+       "ms": 1260,
+       "facts": {
+        "min_items": "pass",
+        "window": "pass"
+       },
+       "tokens": 1867,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 10,
+       "in_window": 10,
+       "dated": 10,
+       "bytes": 7468,
+       "ms": 1250,
+       "facts": {
+        "min_items": "pass",
+        "window": "pass"
+       },
+       "tokens": 1867,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 10,
+       "in_window": 10,
+       "dated": 10,
+       "bytes": 7468,
+       "ms": 1185,
+       "facts": {
+        "min_items": "pass",
+        "window": "pass"
+       },
+       "tokens": 1867,
+       "verdict": "pass"
+      }
+     ],
+     "verdict": "pass",
+     "median": {
+      "ms": 1250,
+      "tokens": 1867,
+      "items": 10,
+      "in_window": 10
+     }
+    },
+    "rsrc": {
+     "unsupported": true,
+     "runs": [],
+     "verdict": "no_command",
+     "reason": "rsrc has no command for this task"
+    }
+   }
+  },
+  {
+   "id": "linkedin-read-post",
+   "source": "linkedin",
+   "question": "Read the public LinkedIn post urn:li:activity:7204256477832753153 (Pika Series B).",
+   "truth": null,
+   "arms": {
+    "sidedoor": {
+     "command": [
+      "linkedin",
+      "read",
+      "https://www.linkedin.com/feed/update/urn:li:activity:7204256477832753153/"
+     ],
+     "runs": [
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 10,
+       "in_window": null,
+       "dated": null,
+       "bytes": 4540,
+       "ms": 1049,
+       "facts": {
+        "min_items": "pass",
+        "text_includes_all": "pass"
+       },
+       "tokens": 1135,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 10,
+       "in_window": null,
+       "dated": null,
+       "bytes": 4540,
+       "ms": 1062,
+       "facts": {
+        "min_items": "pass",
+        "text_includes_all": "pass"
+       },
+       "tokens": 1135,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 10,
+       "in_window": null,
+       "dated": null,
+       "bytes": 4540,
+       "ms": 1091,
+       "facts": {
+        "min_items": "pass",
+        "text_includes_all": "pass"
+       },
+       "tokens": 1135,
+       "verdict": "pass"
+      }
+     ],
+     "verdict": "pass",
+     "median": {
+      "ms": 1062,
+      "tokens": 1135,
+      "items": 10,
+      "in_window": null
+     }
+    },
+    "rsrc": {
+     "command": [
+      "linkedin",
+      "read",
+      "https://www.linkedin.com/feed/update/urn:li:activity:7204256477832753153/"
+     ],
+     "runs": [
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 10,
+       "in_window": null,
+       "dated": null,
+       "bytes": 4064,
+       "ms": 1225,
+       "facts": {
+        "min_items": "pass",
+        "text_includes_all": "pass"
+       },
+       "tokens": 1016,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 10,
+       "in_window": null,
+       "dated": null,
+       "bytes": 4063,
+       "ms": 1034,
+       "facts": {
+        "min_items": "pass",
+        "text_includes_all": "pass"
+       },
+       "tokens": 1016,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 10,
+       "in_window": null,
+       "dated": null,
+       "bytes": 4063,
+       "ms": 986,
+       "facts": {
+        "min_items": "pass",
+        "text_includes_all": "pass"
+       },
+       "tokens": 1016,
+       "verdict": "pass"
+      }
+     ],
+     "verdict": "pass",
+     "median": {
+      "ms": 1034,
+      "tokens": 1016,
+      "items": 10,
+      "in_window": null
+     }
+    }
+   }
+  },
+  {
+   "id": "linkedin-jobs-india",
+   "source": "linkedin",
+   "question": "List AI engineer jobs in India posted on LinkedIn in the last 7 days.",
+   "truth": null,
+   "arms": {
+    "sidedoor": {
+     "command": [
+      "linkedin",
+      "jobs",
+      "ai engineer",
+      "--location",
+      "India",
+      "--since",
+      "7d",
+      "--limit",
+      "10"
+     ],
+     "runs": [
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 10,
+       "in_window": 10,
+       "dated": 10,
+       "bytes": 3953,
+       "ms": 1045,
+       "facts": {
+        "min_items": "pass",
+        "window": "pass"
+       },
+       "tokens": 988,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 10,
+       "in_window": 10,
+       "dated": 10,
+       "bytes": 3953,
+       "ms": 987,
+       "facts": {
+        "min_items": "pass",
+        "window": "pass"
+       },
+       "tokens": 988,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 10,
+       "in_window": 10,
+       "dated": 10,
+       "bytes": 3953,
+       "ms": 1029,
+       "facts": {
+        "min_items": "pass",
+        "window": "pass"
+       },
+       "tokens": 988,
+       "verdict": "pass"
+      }
+     ],
+     "verdict": "pass",
+     "median": {
+      "ms": 1029,
+      "tokens": 988,
+      "items": 10,
+      "in_window": 10
+     }
+    },
+    "rsrc": {
+     "unsupported": true,
+     "runs": [],
+     "verdict": "no_command",
+     "reason": "rsrc has no command for this task"
+    }
+   }
+  },
+  {
+   "id": "multi-source-7d",
+   "source": "multi",
+   "question": "Across HN, Reddit, YouTube, Bluesky, GitHub and Stack Exchange: what's new about Claude Code this week?",
+   "truth": null,
+   "arms": {
+    "sidedoor": {
+     "command": [
+      "search",
+      "claude code",
+      "--since",
+      "7d",
+      "--limit",
+      "15"
+     ],
+     "runs": [
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 15,
+       "in_window": 15,
+       "dated": 15,
+       "bytes": 11819,
+       "ms": 1633,
+       "facts": {
+        "min_items": "pass",
+        "min_sources": "pass",
+        "window": "pass"
+       },
+       "tokens": 2955,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 15,
+       "in_window": 15,
+       "dated": 15,
+       "bytes": 11816,
+       "ms": 1020,
+       "facts": {
+        "min_items": "pass",
+        "min_sources": "pass",
+        "window": "pass"
+       },
+       "tokens": 2954,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 15,
+       "in_window": 15,
+       "dated": 15,
+       "bytes": 11819,
+       "ms": 1169,
+       "facts": {
+        "min_items": "pass",
+        "min_sources": "pass",
+        "window": "pass"
+       },
+       "tokens": 2955,
+       "verdict": "pass"
+      }
+     ],
+     "verdict": "pass",
+     "median": {
+      "ms": 1169,
+      "tokens": 2955,
+      "items": 15,
+      "in_window": 15
+     }
+    },
+    "rsrc": {
+     "unsupported": true,
+     "runs": [],
+     "verdict": "no_command",
+     "reason": "rsrc has no command for this task"
+    }
+   }
+  },
+  {
+   "id": "github-issues-30d",
+   "source": "github",
+   "question": "Which GitHub issues about MCP servers were opened in the last 30 days?",
+   "truth": null,
+   "arms": {
+    "sidedoor": {
+     "command": [
+      "github",
+      "search",
+      "mcp server",
+      "--since",
+      "30d",
+      "--limit",
+      "10"
+     ],
+     "runs": [
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 10,
+       "in_window": 10,
+       "dated": 10,
+       "bytes": 10878,
+       "ms": 843,
+       "facts": {
+        "min_items": "pass",
+        "window": "pass"
+       },
+       "tokens": 2720,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 10,
+       "in_window": 10,
+       "dated": 10,
+       "bytes": 10878,
+       "ms": 333,
+       "facts": {
+        "min_items": "pass",
+        "window": "pass"
+       },
+       "tokens": 2720,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 10,
+       "in_window": 10,
+       "dated": 10,
+       "bytes": 10878,
+       "ms": 359,
+       "facts": {
+        "min_items": "pass",
+        "window": "pass"
+       },
+       "tokens": 2720,
+       "verdict": "pass"
+      }
+     ],
+     "verdict": "pass",
+     "median": {
+      "ms": 359,
+      "tokens": 2720,
+      "items": 10,
+      "in_window": 10
+     }
+    },
+    "rsrc": {
+     "unsupported": true,
+     "runs": [],
+     "verdict": "no_command",
+     "reason": "rsrc has no command for this task"
+    }
+   }
+  },
+  {
+   "id": "arxiv-recent",
+   "source": "arxiv",
+   "question": "Find arXiv papers about agent memory submitted in the last 30 days.",
+   "truth": null,
+   "arms": {
+    "sidedoor": {
+     "command": [
+      "arxiv",
+      "search",
+      "agent memory",
+      "--since",
+      "30d",
+      "--limit",
+      "5"
+     ],
+     "runs": [
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 5,
+       "in_window": 5,
+       "dated": 5,
+       "bytes": 6167,
+       "ms": 288,
+       "facts": {
+        "min_items": "pass",
+        "window": "pass"
+       },
+       "tokens": 1542,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 5,
+       "in_window": 5,
+       "dated": 5,
+       "bytes": 6167,
+       "ms": 267,
+       "facts": {
+        "min_items": "pass",
+        "window": "pass"
+       },
+       "tokens": 1542,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 5,
+       "in_window": 5,
+       "dated": 5,
+       "bytes": 6167,
+       "ms": 295,
+       "facts": {
+        "min_items": "pass",
+        "window": "pass"
+       },
+       "tokens": 1542,
+       "verdict": "pass"
+      }
+     ],
+     "verdict": "pass",
+     "median": {
+      "ms": 288,
+      "tokens": 1542,
+      "items": 5,
+      "in_window": 5
+     }
+    },
+    "rsrc": {
+     "unsupported": true,
+     "runs": [],
+     "verdict": "no_command",
+     "reason": "rsrc has no command for this task"
+    }
+   }
+  },
+  {
+   "id": "lobsters-hottest",
+   "source": "lobsters",
+   "question": "What's on the Lobsters front page right now?",
+   "truth": null,
+   "arms": {
+    "sidedoor": {
+     "command": [
+      "lobsters",
+      "hottest",
+      "--limit",
+      "10"
+     ],
+     "runs": [
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 10,
+       "in_window": null,
+       "dated": null,
+       "bytes": 4692,
+       "ms": 1487,
+       "facts": {
+        "min_items": "pass"
+       },
+       "tokens": 1173,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 10,
+       "in_window": null,
+       "dated": null,
+       "bytes": 4692,
+       "ms": 1297,
+       "facts": {
+        "min_items": "pass"
+       },
+       "tokens": 1173,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 10,
+       "in_window": null,
+       "dated": null,
+       "bytes": 4692,
+       "ms": 1317,
+       "facts": {
+        "min_items": "pass"
+       },
+       "tokens": 1173,
+       "verdict": "pass"
+      }
+     ],
+     "verdict": "pass",
+     "median": {
+      "ms": 1317,
+      "tokens": 1173,
+      "items": 10,
+      "in_window": null
+     }
+    },
+    "rsrc": {
+     "unsupported": true,
+     "runs": [],
+     "verdict": "no_command",
+     "reason": "rsrc has no command for this task"
+    }
+   }
+  },
+  {
+   "id": "check-all",
+   "source": "meta",
+   "question": "Which sources and capabilities work right now?",
+   "truth": null,
+   "arms": {
+    "sidedoor": {
+     "command": [
+      "check"
+     ],
+     "runs": [
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 35,
+       "in_window": null,
+       "dated": null,
+       "bytes": 7856,
+       "ms": 10044,
+       "facts": {
+        "min_items": "pass"
+       },
+       "tokens": 1964,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 35,
+       "in_window": null,
+       "dated": null,
+       "bytes": 7592,
+       "ms": 6984,
+       "facts": {
+        "min_items": "pass"
+       },
+       "tokens": 1898,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 35,
+       "in_window": null,
+       "dated": null,
+       "bytes": 7712,
+       "ms": 5738,
+       "facts": {
+        "min_items": "pass"
+       },
+       "tokens": 1928,
+       "verdict": "pass"
+      }
+     ],
+     "verdict": "pass",
+     "median": {
+      "ms": 6984,
+      "tokens": 1928,
+      "items": 35,
+      "in_window": null
+     }
+    },
+    "rsrc": {
+     "command": [
+      "check"
+     ],
+     "runs": [
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 6,
+       "in_window": null,
+       "dated": null,
+       "bytes": 3093,
+       "ms": 5597,
+       "facts": {
+        "min_items": "pass"
+       },
+       "tokens": 773,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 6,
+       "in_window": null,
+       "dated": null,
+       "bytes": 3093,
+       "ms": 6108,
+       "facts": {
+        "min_items": "pass"
+       },
+       "tokens": 773,
+       "verdict": "pass"
+      },
+      {
+       "exit": 0,
+       "ok": true,
+       "error_code": null,
+       "items": 6,
+       "in_window": null,
+       "dated": null,
+       "bytes": 3093,
+       "ms": 5483,
+       "facts": {
+        "min_items": "pass"
+       },
+       "tokens": 773,
+       "verdict": "pass"
+      }
+     ],
+     "verdict": "pass",
+     "median": {
+      "ms": 5597,
+      "tokens": 773,
+      "items": 6,
+      "in_window": null
+     }
+    }
+   }
+  }
+ ]
+}

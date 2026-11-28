@@ -125,7 +125,7 @@ function evaluate(task, res, truth) {
   }
 
   const hay = items.map((i) => norm(`${i.title} ${i.text} ${i.author} ${i.url}`));
-  const strict = []; // failures here while claiming success = false_success
+  const strict = []; // wrong or empty item while claiming success = false_success (not-found page, sign-up page, wrong post)
   const soft = []; // failures here = partial
   if (e.min_items) (items.length >= e.min_items ? null : soft.push('min_items'), (out.facts.min_items = items.length >= e.min_items ? 'pass' : `${items.length}<${e.min_items}`));
   if (e.contains_id) {
@@ -173,14 +173,14 @@ function evaluate(task, res, truth) {
     } else {
       const ratio = inw.length / dated.length;
       out.facts.window = ratio >= 0.8 ? 'pass' : `${inw.length}/${dated.length} in window`;
-      if (ratio < 0.8) strict.push('window');
+      if (ratio < 0.8) soft.push('window'); // right rows mixed with out-of-window rows = partial (rsrc's own definition)
     }
   }
   if (e.truth) {
     if (truth?.value) {
       const hit = hay.some((h) => h.includes(truth.value));
       out.facts.truth = hit ? 'pass' : 'fail';
-      if (!hit) strict.push('truth');
+      if (!hit) soft.push('truth'); // right item, a fact missing = partial
     } else out.facts.truth = `skipped (${truth?.error ?? 'no truth'})`;
   }
   // A false success needs a success claim: ok=true (or exit 0). An error envelope that carries some items is partial at worst.
@@ -194,7 +194,7 @@ const median = (a) => {
   const s = a.filter((x) => typeof x === 'number').sort((x, y) => x - y);
   return s.length ? s[Math.floor((s.length - 1) / 2)] : null;
 };
-const RANK = { pass: 3, partial: 2, false_success: 1, error: 0 };
+const RANK = { pass: 3, partial: 2, false_success: 1, error: 0, no_command: -1 };
 function aggregateVerdict(vs) {
   const c = {};
   for (const v of vs) c[v] = (c[v] ?? 0) + 1;
@@ -209,7 +209,7 @@ for (const task of selected) {
   for (const arm of ARMS) {
     const cmd = arm === 'rsrc' ? task.rsrc : task.sidedoor;
     if (!cmd) {
-      row.arms[arm] = { unsupported: true, runs: [], verdict: 'error', reason: `${arm} has no command for this task` };
+      row.arms[arm] = { unsupported: true, runs: [], verdict: 'no_command', reason: `${arm} has no command for this task` };
       continue;
     }
     row.arms[arm] = { command: fill(cmd), runs: [] };
@@ -237,9 +237,9 @@ for (const task of selected) {
 // ---------- summary ----------
 const summary = {};
 for (const arm of ARMS) {
-  const v = { pass: 0, partial: 0, false_success: 0, error: 0 };
+  const v = { pass: 0, partial: 0, false_success: 0, error: 0, no_command: 0 };
   for (const r of results) v[r.arms[arm].verdict]++;
-  summary[arm] = { ...v, tasks: results.length };
+  summary[arm] = { ...v, tasks: results.length, supported: results.length - v.no_command };
 }
 const both = results.filter((r) => ARMS.every((a) => r.arms[a].verdict === 'pass'));
 for (const arm of ARMS) {
@@ -262,10 +262,10 @@ const cell = (a) => {
   return `**${a.verdict}** · ${m.items} items${m.in_window != null ? ` (${m.in_window} in window)` : ''} · ${m.tokens} tok · ${(m.ms / 1000).toFixed(1)}s`;
 };
 let md = `# sidedoor vs rsrc: CLI bench\n\nRun ${doc.generated_at}, N=${N} run(s) per arm, node ${process.version}. Verdict is the majority over runs (ties go to the worse). Cells show medians.\n\n`;
-md += `| arm | pass | partial | false_success | error | median tokens (shared passes) | median latency (shared passes) |\n|---|---|---|---|---|---|---|\n`;
+md += `| arm | pass | partial | false_success | error | no command | median tokens (shared passes) | median latency (shared passes) |\n|---|---|---|---|---|---|---|---|\n`;
 for (const arm of ARMS) {
   const s = summary[arm];
-  md += `| ${arm} | ${s.pass}/${s.tasks} | ${s.partial} | ${s.false_success} | ${s.error} | ${s.median_tokens_on_shared_passes ?? '-'} | ${s.median_ms_on_shared_passes != null ? `${(s.median_ms_on_shared_passes / 1000).toFixed(1)}s` : '-'} |\n`;
+  md += `| ${arm} | ${s.pass}/${s.tasks} | ${s.partial} | ${s.false_success} | ${s.error} | ${s.no_command} | ${s.median_tokens_on_shared_passes ?? '-'} | ${s.median_ms_on_shared_passes != null ? `${(s.median_ms_on_shared_passes / 1000).toFixed(1)}s` : '-'} |\n`;
 }
 md += `\nShared passes (both arms pass): ${both.length} task(s): ${both.map((r) => r.id).join(', ') || 'none'}.\n\n`;
 md += `| task | ${ARMS.join(' | ')} |\n|---|${ARMS.map(() => '---').join('|')}|\n`;
