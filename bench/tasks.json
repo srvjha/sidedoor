@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "notes": [
+    "Placeholders: {D2} {D3} {D7} {D30} = UTC date N days before the run (YYYY-MM-DD).",
+    "rsrc: null means rsrc has no command for the task; that arm is recorded as error (unsupported).",
+    "expect.truth is fetched from the upstream API once per run; the value must appear in some item's title/text.",
+    "expect.window_days: every dated item should fall inside the window (>= 80% or the claim counts as a false success)."
+  ],
+  "tasks": [
+    {
+      "id": "hn-story-search-7d",
+      "source": "hn",
+      "question": "Which Hacker News stories about Claude Code were posted in the last 7 days?",
+      "rsrc": ["hn", "search", "claude code", "--since", "{D7}", "--limit", "10"],
+      "sidedoor": ["hn", "search", "claude code", "--since", "7d", "--limit", "10"],
+      "expect": { "min_items": 3, "window_days": 7, "text_includes_any": ["claude"] }
+    },
+    {
+      "id": "hn-comment-search-2d",
+      "source": "hn",
+      "question": "What are HN commenters (comments, not stories) saying about Claude Code in the last 2 days?",
+      "rsrc": null,
+      "sidedoor": ["hn", "search", "claude code", "--type", "comment", "--since", "2d", "--limit", "10"],
+      "expect": { "min_items": 3, "window_days": 2, "kind": "comment" }
+    },
+    {
+      "id": "hn-read-dropbox",
+      "source": "hn",
+      "question": "Read HN item 8863 (the Dropbox launch) and its top comments.",
+      "rsrc": ["hn", "read", "8863"],
+      "sidedoor": ["hn", "read", "8863", "--comments", "20"],
+      "expect": { "min_items": 10, "contains_id": "8863", "truth": { "url": "https://hn.algolia.com/api/v1/items/8863", "path": "title" } }
+    },
+    {
+      "id": "hn-search-fixed-window",
+      "source": "hn",
+      "question": "Find HN stories about Rust posted in January 2020 (fixed historical window).",
+      "rsrc": ["hn", "search", "rust", "--since", "2020-01-01", "--until", "2020-02-01", "--limit", "10"],
+      "sidedoor": ["hn", "search", "rust", "--since", "2020-01-01", "--until", "2020-02-01", "--limit", "10"],
+      "expect": { "min_items": 5, "window": { "since": "2020-01-01", "until": "2020-02-01" } }
+    },
+    {
+      "id": "reddit-global-search-7d",
+      "source": "reddit",
+      "question": "Find Reddit posts (any subreddit) about Claude Code from the past week.",
+      "rsrc": ["reddit", "search", "claude code", "--time", "week", "--limit", "10"],
+      "sidedoor": ["reddit", "search", "claude code", "--since", "7d", "--limit", "10"],
+      "expect": { "min_items": 3, "window_days": 7, "text_includes_any": ["claude"] }
+    },
+    {
+      "id": "reddit-subreddit-search",
+      "source": "reddit",
+      "question": "Search r/LocalLLaMA for posts about Qwen from the last month.",
+      "rsrc": ["reddit", "search", "qwen", "--subreddit", "LocalLLaMA", "--time", "month", "--limit", "10"],
+      "sidedoor": ["reddit", "search", "qwen", "--subreddit", "LocalLLaMA", "--since", "30d", "--limit", "10"],
+      "expect": { "min_items": 3, "window_days": 30, "text_includes_any": ["qwen"] }
+    },
+    {
+      "id": "reddit-read-thread",
+      "source": "reddit",
+      "question": "Read the r/ClaudeAI thread 1xs292a and its top comments.",
+      "rsrc": ["reddit", "read", "https://www.reddit.com/r/ClaudeAI/comments/1xs292a/"],
+      "sidedoor": ["reddit", "read", "https://www.reddit.com/r/ClaudeAI/comments/1xs292a/", "--comments", "20"],
+      "expect": { "min_items": 5, "contains_id": "1xs292a", "truth": { "url": "https://arctic-shift.photon-reddit.com/api/posts/ids?ids=1xs292a", "path": "data.0.title" } }
+    },
+    {
+      "id": "x-read-post",
+      "source": "x",
+      "question": "Read Karpathy's X post 1886192184808149383.",
+      "rsrc": ["x", "read", "https://x.com/karpathy/status/1886192184808149383"],
+      "sidedoor": ["x", "read", "https://x.com/karpathy/status/1886192184808149383"],
+      "expect": { "min_items": 1, "contains_id": "1886192184808149383", "truth": { "url": "https://api.fxtwitter.com/karpathy/status/1886192184808149383", "path": "tweet.text", "prefix": 40 } }
+    },
+    {
+      "id": "x-replies-karpathy",
+      "source": "x",
+      "question": "Get the replies (including nested replies) to https://x.com/karpathy/status/1886192184808149383.",
+      "rsrc": ["x", "replies", "https://x.com/karpathy/status/1886192184808149383", "--limit", "40"],
+      "sidedoor": ["x", "replies", "https://x.com/karpathy/status/1886192184808149383", "--limit", "40"],
+      "expect": { "min_items": 15, "contains_id": "1886192184808149383" }
+    },
+    {
+      "id": "x-timeline",
+      "source": "x",
+      "question": "What has @karpathy posted most recently on X?",
+      "rsrc": ["x", "timeline", "karpathy", "--limit", "5"],
+      "sidedoor": ["x", "timeline", "karpathy", "--limit", "5"],
+      "expect": { "min_items": 3, "text_includes_any": ["karpathy"], "author_or_url": "karpathy" }
+    },
+    {
+      "id": "x-read-missing",
+      "source": "x",
+      "question": "Read X post 1886192184808149384 (does not exist): the tool must say not found, not invent a post.",
+      "rsrc": ["x", "read", "1886192184808149384"],
+      "sidedoor": ["x", "read", "1886192184808149384"],
+      "expect": { "expect_error": ["not_found", "post_not_found", "unavailable"] }
+    },
+    {
+      "id": "x-search-anonymous",
+      "source": "x",
+      "question": "Search X for posts about Claude Code without any login.",
+      "rsrc": ["x", "search", "claude code", "--limit", "10"],
+      "sidedoor": ["x", "search", "claude code", "--limit", "10"],
+      "expect": { "min_items": 3, "text_includes_any": ["claude"] }
+    },
+    {
+      "id": "youtube-search-7d",
+      "source": "youtube",
+      "question": "Find YouTube videos about Claude Code uploaded this week.",
+      "rsrc": ["youtube", "search", "claude code", "--limit", "10"],
+      "sidedoor": ["youtube", "search", "claude code", "--since", "7d", "--limit", "10"],
+      "expect": { "min_items": 5, "window_days": 8 }
+    },
+    {
+      "id": "youtube-transcript-zoo",
+      "source": "youtube",
+      "question": "Get the transcript of YouTube video jNQXAC9IVRw ('Me at the zoo').",
+      "rsrc": ["youtube", "read", "https://www.youtube.com/watch?v=jNQXAC9IVRw"],
+      "sidedoor": ["youtube", "read", "https://www.youtube.com/watch?v=jNQXAC9IVRw"],
+      "expect": { "min_items": 1, "contains_id": "jNQXAC9IVRw", "text_includes_all": ["elephants"], "truth": { "url": "https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=jNQXAC9IVRw", "path": "title" } }
+    },
+    {
+      "id": "youtube-transcript-long",
+      "source": "youtube",
+      "question": "Get the transcript of the 4-hour video QoQBzR1NIqI (Claude Code full course).",
+      "rsrc": ["youtube", "read", "https://www.youtube.com/watch?v=QoQBzR1NIqI"],
+      "sidedoor": ["youtube", "read", "https://www.youtube.com/watch?v=QoQBzR1NIqI"],
+      "expect": { "min_items": 1, "contains_id": "QoQBzR1NIqI", "text_includes_all": ["claude code"], "truth": { "url": "https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=QoQBzR1NIqI", "path": "title" } }
+    },
+    {
+      "id": "youtube-read-missing",
+      "source": "youtube",
+      "question": "Read YouTube video aaaaaaaaaaa (does not exist): must be an error, not a success.",
+      "rsrc": ["youtube", "read", "https://www.youtube.com/watch?v=aaaaaaaaaaa"],
+      "sidedoor": ["youtube", "read", "https://www.youtube.com/watch?v=aaaaaaaaaaa"],
+      "expect": { "expect_error": ["not_found", "unavailable", "video_unavailable"] }
+    },
+    {
+      "id": "bluesky-search-3d",
+      "source": "bluesky",
+      "question": "What are people on Bluesky saying about Claude Code in the last 3 days?",
+      "rsrc": null,
+      "sidedoor": ["bluesky", "search", "claude code", "--since", "3d", "--limit", "10"],
+      "expect": { "min_items": 3, "window_days": 3 }
+    },
+    {
+      "id": "linkedin-read-post",
+      "source": "linkedin",
+      "question": "Read the public LinkedIn post urn:li:activity:7204256477832753153 (Pika Series B).",
+      "rsrc": ["linkedin", "read", "https://www.linkedin.com/feed/update/urn:li:activity:7204256477832753153/"],
+      "sidedoor": ["linkedin", "read", "https://www.linkedin.com/feed/update/urn:li:activity:7204256477832753153/"],
+      "expect": { "min_items": 1, "text_includes_all": ["series b"] }
+    },
+    {
+      "id": "linkedin-jobs-india",
+      "source": "linkedin",
+      "question": "List AI engineer jobs in India posted on LinkedIn in the last 7 days.",
+      "rsrc": null,
+      "sidedoor": ["linkedin", "jobs", "ai engineer", "--location", "India", "--since", "7d", "--limit", "10"],
+      "expect": { "min_items": 5, "window_days": 8 }
+    },
+    {
+      "id": "multi-source-7d",
+      "source": "multi",
+      "question": "Across HN, Reddit, YouTube, Bluesky, GitHub and Stack Exchange: what's new about Claude Code this week?",
+      "rsrc": null,
+      "sidedoor": ["search", "claude code", "--since", "7d", "--limit", "15"],
+      "expect": { "min_items": 8, "window_days": 7, "min_sources": 3 }
+    },
+    {
+      "id": "github-issues-30d",
+      "source": "github",
+      "question": "Which GitHub issues about MCP servers were opened in the last 30 days?",
+      "rsrc": null,
+      "sidedoor": ["github", "search", "mcp server", "--since", "30d", "--limit", "10"],
+      "expect": { "min_items": 3, "window_days": 30 }
+    },
+    {
+      "id": "arxiv-recent",
+      "source": "arxiv",
+      "question": "Find arXiv papers about agent memory submitted in the last 30 days.",
+      "rsrc": null,
+      "sidedoor": ["arxiv", "search", "agent memory", "--since", "30d", "--limit", "5"],
+      "expect": { "min_items": 3, "window_days": 30 }
+    },
+    {
+      "id": "lobsters-hottest",
+      "source": "lobsters",
+      "question": "What's on the Lobsters front page right now?",
+      "rsrc": null,
+      "sidedoor": ["lobsters", "hottest", "--limit", "10"],
+      "expect": { "min_items": 5 }
+    },
+    {
+      "id": "check-all",
+      "source": "meta",
+      "question": "Which sources and capabilities work right now?",
+      "rsrc": ["check"],
+      "sidedoor": ["check"],
+      "expect": { "min_items": 5 }
+    }
+  ]
+}
